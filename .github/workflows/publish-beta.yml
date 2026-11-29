@@ -1,0 +1,30 @@
+name: Publish verified beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-beta.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download APK from successful build
+        run: |
+          gh run download 46304902594 --name Apostolic-Fathers-APK --dir apk
+          test -s apk/Apostolic-Fathers-v2.0.0-beta.1.apk
+      - name: Publish beta release
+        run: |
+          if gh release view v2.0.0-beta.1 >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+          else
+            gh release create v2.0.0-beta.1 apk/Apostolic-Fathers-v2.0.0-beta.1.apk \
+              --target fb9cd1af26e14e4e8c043ed3b511f12b794fe319 \
+              --prerelease --title "Апостольські мужі (УПЦ КП) — 2.0.0-beta.1" \
+              --notes "Тестова версія оновленого застосунку. Автономна бібліотека, пошук, закладки, теми та налаштування читання. Android 7+. Розробник: Василь Шлемко. Компіляція і Android Lint пройдені; тестування на фізичних пристроях ще необхідне. APK має тестовий підпис."
+          fi
