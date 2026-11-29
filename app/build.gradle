@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ua.famous37.apostolicfathers'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ua.famous37.apostolicfathers'
+        minSdk 24
+        targetSdk 36
+        versionCode 20000
+        versionName '2.0.0-beta.1'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
