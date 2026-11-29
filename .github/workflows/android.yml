@@ -45,20 +45,8 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "Upload the prepared source ZIP to the repository root."
+          exit 1
           fi
-      - uses: actions/setup-java@v4
-        if: steps.project.outputs.ready == 'true'
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
-        if: steps.project.outputs.ready == 'true'
-      - if: steps.project.outputs.ready == 'true'
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
-      - uses: gradle/actions/setup-gradle@v4
-        if: steps.project.outputs.ready == 'true'
-        with:
-          gradle-version: '8.11.1'
       - name: Commit imported source files
         if: steps.import.outputs.imported == 'true' && github.ref == 'refs/heads/main'
         run: |
@@ -68,6 +56,22 @@ jobs:
           git rm apostolic-fathers-upckp-v2.0.0-beta.1-source.zip
           git commit -m "Import Android source v2.0.0-beta.1"
           git push origin HEAD:main
+      - uses: actions/setup-java@v4
+        if: steps.project.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify Android SDK and install required platform
+        if: steps.project.outputs.ready == 'true'
+        shell: bash
+        run: |
+          sdkmanager --version
+          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.project.outputs.ready == 'true'
+        with:
+          gradle-version: '8.11.1'
       - if: steps.project.outputs.ready == 'true'
         run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - if: steps.project.outputs.ready == 'true'
