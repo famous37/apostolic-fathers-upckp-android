@@ -1,6 +1,6 @@
-:root{color-scheme:light;--bg:#f3ead8;--surface:#fbf2e2;--ink:#392a20;--muted:#796554;--line:#d7c5ab;--green:#795234;--gold:#8a632e;--accent:#e8d7ba;--hero:#523828;--heroink:#f8e7c6;--chrome:rgba(243,234,216,.56);--moving:rgba(243,234,216,.32);--size:22px;--leading:1.62;--reader:Georgia,"Noto Serif",serif;--ui:Roboto,"Noto Sans",system-ui,sans-serif;--top-height:58px;--nav-height:54px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--motion:cubic-bezier(.2,.75,.25,1)}
-body[data-theme=dark]{color-scheme:dark;--bg:#241c17;--surface:#30251d;--ink:#f0e3d0;--muted:#c2af97;--line:#4c3b2d;--green:#d8b67e;--gold:#e0bd83;--accent:#443327;--hero:#493223;--heroink:#f8e7c6;--chrome:rgba(36,28,23,.56);--moving:rgba(36,28,23,.32)}
-body[data-theme=sepia]{color-scheme:light;--bg:#e9d7b8;--surface:#f4e5ca;--ink:#3b2a1c;--muted:#796044;--line:#cbb18c;--green:#754e2c;--gold:#805323;--accent:#dac29e;--hero:#523828;--chrome:rgba(233,215,184,.60);--moving:rgba(233,215,184,.35)}
+:root{color-scheme:light;--bg:#f3ead8;--surface:#fbf2e2;--ink:#2b1b13;--muted:#594534;--line:#d7c5ab;--green:#62401f;--gold:#704817;--accent:#e8d7ba;--hero:#523828;--heroink:#f8e7c6;--chrome:rgba(243,234,216,.56);--moving:rgba(243,234,216,.32);--size:23px;--leading:1.62;--reader:Georgia,"Noto Serif",serif;--ui:Roboto,"Noto Sans",system-ui,sans-serif;--top-height:58px;--nav-height:54px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--motion:cubic-bezier(.2,.75,.25,1)}
+body[data-theme=dark]{color-scheme:dark;--bg:#241c17;--surface:#30251d;--ink:#faecd8;--muted:#d7c3aa;--line:#4c3b2d;--green:#edc991;--gold:#efcf9e;--accent:#443327;--hero:#493223;--heroink:#f8e7c6;--chrome:rgba(36,28,23,.56);--moving:rgba(36,28,23,.32)}
+body[data-theme=sepia]{color-scheme:light;--bg:#e9d7b8;--surface:#f4e5ca;--ink:#2b1b10;--muted:#594128;--line:#cbb18c;--green:#68401e;--gold:#6c421c;--accent:#dac29e;--hero:#523828;--chrome:rgba(233,215,184,.60);--moving:rgba(233,215,184,.35)}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}body{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;min-height:44px;touch-action:manipulation;transition:color 150ms var(--motion),background-color 150ms var(--motion),transform 145ms var(--motion),opacity 150ms var(--motion)}button:disabled{opacity:.38;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:-2px}button:not(:disabled):active{transform:scale(.985)}
 .ico{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -40,3 +40,41 @@ body.focus-reader #toast{bottom:calc(var(--safe-bottom) + 70px)}
 #exitFocus{top:calc(var(--safe-top) + 8px)}
 .brand-icon .ico{stroke-width:1.8}
 #nav button[aria-current=page] .nav-icon{background:var(--accent)}
+
+/* Beta 6: quiet, genuinely immersive reading and high-contrast typography. */
+body{font-size:17px;line-height:1.52}
+h1{font-size:clamp(30px,7vw,42px);font-weight:650}
+h2{font-size:21px;font-weight:650}h3{font-size:18px}
+.eyebrow,.muted{font-size:15px;line-height:1.5}
+.item{min-height:65px;padding-block:13px}.item strong{font-size:18px;font-weight:650;line-height:1.42}
+.item small{font-size:14px;line-height:1.5}.reader-head h1{font-size:clamp(29px,6.7vw,39px)}
+.reading{max-width:min(680px,65ch);font-weight:400;line-height:var(--leading);color:var(--ink)}
+.chip{font-size:15px}.reader-position{font-size:14px}.result strong{font-size:18px;font-weight:650}.result p{font-size:16px}.searchbox{font-size:17px}
+.ico,.brand-icon .ico{stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav .nav-icon .ico{width:27px;height:27px;stroke-width:1.95}.chev .ico{width:20px;height:20px}.icon .ico{width:26px;height:26px}
+.brand{font-size:clamp(17px,4.8vw,24px);font-weight:650}.brand-title{overflow-wrap:anywhere}
+#nav button{color:var(--muted)}#nav button[aria-current=page]{color:var(--green)}
+body.focus-reader .top,body.focus-reader #nav,body.focus-reader .floating-mark,body.focus-reader .progress,body.focus-reader .reader-head .toolbar,body.focus-reader .reader-position,body.focus-reader .reader-foot,body.focus-reader #toast{display:none!important}
+body.focus-reader main{position:absolute;inset:var(--safe-top) 0 var(--safe-bottom);padding:20px clamp(20px,5vw,42px) 28px;scroll-padding:12px 0;overflow-y:auto}
+body.focus-reader .reader-head{border:0;padding-bottom:0;margin-bottom:22px}
+body.focus-reader .para.saved{box-shadow:none;padding-left:0}
+body.focus-reader .para.flash{background:transparent}
+body.focus-reader mark{background:transparent;color:inherit}
+#exitFocus{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-width:0;min-height:0;padding:0;border:0;overflow:hidden;white-space:nowrap}
+#exitFocus:focus-visible{clip-path:none;width:48px;height:48px;min-width:48px;min-height:48px;background:var(--surface);top:calc(var(--safe-top) + 8px);right:8px}
+@media(max-width:390px){.brand{font-size:18px}.icon{min-width:40px}.icon .ico{width:24px;height:24px}}
+@media(max-width:340px){.brand{font-size:16px}.brand-icon{display:grid}.brand-icon .ico{width:22px;height:22px}.icon{min-width:36px}.top-inner{gap:0}}
+@media(orientation:landscape){
+  :root{--top-height:48px;--nav-height:46px}
+  .top-inner{max-width:900px;padding-inline:clamp(12px,4vw,40px)}
+  .brand{font-size:22px;gap:8px}.brand-icon{display:grid}
+  .icon{min-width:44px;min-height:44px}
+  #nav button{min-height:44px}#nav .nav-icon{height:34px}
+  main{padding-inline:clamp(22px,7vw,70px);padding-top:calc(var(--safe-top) + var(--top-height) + 14px)}
+  main>*{max-width:800px}.reading{max-width:min(720px,65ch)}
+  .reader-head{margin-bottom:14px;padding-bottom:10px}
+  .reader-head h1{font-size:30px}.item{min-height:54px;padding-block:10px}
+  .floating-mark{right:clamp(12px,3vw,30px)}
+  body.focus-reader main{padding:14px clamp(22px,7vw,70px) 22px}
+  body.focus-reader .reader-head{margin-bottom:16px}
+}

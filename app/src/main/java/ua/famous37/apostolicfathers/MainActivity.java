@@ -18,6 +18,7 @@ public final class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private boolean handlingBack;
+    private boolean immersive;
     private int safeTop, safeBottom;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -45,7 +46,7 @@ public final class MainActivity extends Activity {
                 left = insets.getSystemWindowInsetLeft();
                 right = insets.getSystemWindowInsetRight();
                 safeTop = insets.getSystemWindowInsetTop();
-                safeBottom = insets.getStableInsetBottom();
+                safeBottom = immersive ? insets.getSystemWindowInsetBottom() : insets.getStableInsetBottom();
                 int bottom = insets.getSystemWindowInsetBottom();
                 if (bottom > safeBottom) { keyboard = bottom; safeBottom = 0; }
             }
@@ -74,7 +75,25 @@ public final class MainActivity extends Activity {
     private void sendInsets() {
         if (web == null) return;
         float density = getResources().getDisplayMetrics().density;
-        web.evaluateJavascript("document.documentElement.style.setProperty('--safe-top','" + (safeTop / density) + "px');document.documentElement.style.setProperty('--safe-bottom','" + (safeBottom / density) + "px');", null);
+        web.evaluateJavascript("window.updateSafeInsets && window.updateSafeInsets(" + (safeTop / density) + "," + (safeBottom / density) + ");", null);
+    }
+    @SuppressWarnings("deprecation")
+    private void applyFullscreen(boolean enabled) {
+        immersive = enabled;
+        View decor = getWindow().getDecorView();
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                if (enabled) controller.hide(WindowInsets.Type.systemBars());
+                else controller.show(WindowInsets.Type.systemBars());
+            }
+        } else {
+            int flags = decor.getSystemUiVisibility();
+            int mask = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+            decor.setSystemUiVisibility(enabled ? flags | mask : flags & ~mask);
+        }
+        root.requestApplyInsets();
     }
     private void applyTheme(String theme) {
         boolean dark = "dark".equals(theme);
@@ -92,6 +111,7 @@ public final class MainActivity extends Activity {
         decor.setSystemUiVisibility(dark ? flags & ~mask : flags | mask);
     }
     public final class ThemeBridge {
+        @JavascriptInterface public void fullscreen(boolean enabled) { runOnUiThread(() -> applyFullscreen(enabled)); }
         @JavascriptInterface public boolean systemDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
         @JavascriptInterface public void theme(String theme) {
             if ("light".equals(theme) || "dark".equals(theme) || "sepia".equals(theme))
