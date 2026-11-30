@@ -23,6 +23,13 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        if (Build.VERSION.SDK_INT >= 28) {
+            android.view.WindowManager.LayoutParams attrs = getWindow().getAttributes();
+            attrs.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30
+                    ? android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                    : android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(attrs);
+        }
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
@@ -34,8 +41,8 @@ public final class MainActivity extends Activity {
             int left, right, keyboard = 0;
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                safeTop = bars.top;
-                safeBottom = bars.bottom;
+                safeTop = immersive ? 0 : bars.top;
+                safeBottom = immersive ? 0 : bars.bottom;
                 left = bars.left;
                 right = bars.right;
                 if (insets.isVisible(WindowInsets.Type.ime())) {
@@ -45,10 +52,10 @@ public final class MainActivity extends Activity {
             } else {
                 left = insets.getSystemWindowInsetLeft();
                 right = insets.getSystemWindowInsetRight();
-                safeTop = insets.getSystemWindowInsetTop();
-                safeBottom = immersive ? insets.getSystemWindowInsetBottom() : insets.getStableInsetBottom();
+                safeTop = immersive ? 0 : insets.getSystemWindowInsetTop();
+                safeBottom = immersive ? 0 : insets.getStableInsetBottom();
                 int bottom = insets.getSystemWindowInsetBottom();
-                if (bottom > safeBottom) { keyboard = bottom; safeBottom = 0; }
+                if (bottom > insets.getStableInsetBottom()) { keyboard = bottom; safeBottom = 0; }
             }
             v.setPadding(left, 0, right, keyboard);
             sendInsets();
@@ -93,6 +100,7 @@ public final class MainActivity extends Activity {
             int mask = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
             decor.setSystemUiVisibility(enabled ? flags | mask : flags & ~mask);
         }
+        if (enabled) { safeTop = 0; safeBottom = 0; sendInsets(); }
         root.requestApplyInsets();
     }
     private void applyTheme(String theme) {
@@ -126,6 +134,10 @@ public final class MainActivity extends Activity {
             handlingBack = false;
             if (!"true".equals(result) && !isFinishing()) finish();
         });
+    }
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && immersive && root != null) applyFullscreen(true);
     }
     @Override protected void onPause() { web.evaluateJavascript("window.saveReading && window.saveReading()", null); super.onPause(); }
     @Override protected void onDestroy() { if(web!=null) { web.removeJavascriptInterface("FathersAndroid"); web.destroy(); web=null; } super.onDestroy(); }
