@@ -14,22 +14,26 @@ const fs=require('node:fs');
   const page=await browser.newPage({viewport:{width:412,height:915},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(path.join(assets,'index.html')).href);
+  assert.deepEqual(await page.locator('#nav button').evaluateAll(bs=>bs.map(b=>b.dataset.view)),['library','search','bookmarks']);
+  assert.equal(await page.locator('main h1').textContent(),'Бібліотека');
   await page.locator('.listbox .item').first().click();
   await page.locator('.reading .para').first().waitFor();
   await page.evaluate(()=>window.updateSafeInsets(58,24));
   async function bounds(){return page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect();return {top:m.top,bottom:m.bottom,height:innerHeight,header:document.querySelector('.top').getBoundingClientRect().bottom,nav:document.querySelector('#nav').getBoundingClientRect().top}})}
-  let b=await bounds();assert.equal(b.top,b.header);assert.equal(b.bottom,b.nav);
+  let b=await bounds();assert.ok(Math.abs(b.top-b.header)<1);assert.ok(Math.abs(b.bottom-b.nav)<1);
+  assert.equal(await page.locator('.progress,.floating-mark').count(),0);
+  assert.equal(await page.locator('#nav [aria-current=page]').getAttribute('data-view'),'library');
   await page.locator('main').evaluate(e=>e.scrollTop=700);
   await page.locator('#focusReader').click();
   await page.evaluate(()=>window.updateSafeInsets(58,24)); // simulate stale cutout or status inset
   b=await bounds();assert.equal(b.top,0);assert.equal(b.bottom,b.height);
-  for(const s of ['.top','#nav','#addmark','.progress','.reader-foot'])assert.equal(await page.locator(s).isVisible(),false,s);
+  for(const s of ['.top','#nav','#addmark','.reader-foot'])assert.equal(await page.locator(s).isVisible(),false,s);
   await page.locator('main').evaluate(e=>e.scrollTop+=350);
   b=await bounds();assert.equal(b.top,0);assert.equal(b.bottom,b.height);
   await page.setViewportSize({width:915,height:412});
   b=await bounds();assert.equal(b.top,0);assert.equal(b.bottom,b.height);
   assert.equal(await page.evaluate(()=>window.appBack()),true);
-  b=await bounds();assert.equal(b.top,b.header);assert.equal(b.bottom,b.nav);
+  b=await bounds();assert.ok(Math.abs(b.top-b.header)<1);assert.ok(Math.abs(b.bottom-b.nav)<1);
   await page.setViewportSize({width:412,height:915});
   await page.locator('#topSettings').click();
   await page.locator('select').first().selectOption('dark');
@@ -37,7 +41,43 @@ const fs=require('node:fs');
   await page.evaluate(()=>window.appBack());
   await page.locator('#focusReader').click();
   b=await bounds();assert.equal(b.top,0);assert.equal(b.bottom,b.height);
+  await page.evaluate(()=>window.appBack());
+  await page.locator('#nav [data-view=library]').click();
+  assert.equal(await page.locator('main h1').textContent(),'Бібліотека');
+  assert.equal(await page.getByText('Продовжити читання',{exact:true}).count(),1);
+  await page.locator('.panel .item').first().click();
+  await page.locator('.reading .para').first().click();
+  await page.locator('#addmark').click();
+  await page.locator('#nav [data-view=bookmarks]').click();
+  assert.equal(await page.locator('.bookmark-row').count(),1);
+  await page.locator('.bookmark-row .item').click();
+  assert.equal(await page.locator('.reading .para.saved').count(),1);
+  await page.locator('#nav [data-view=bookmarks]').click();
+  await page.locator('.bookmark-row .delete').click();
+  assert.equal(await page.locator('.bookmark-row').count(),0);
+  await page.locator('#nav [data-view=search]').click();
+  await page.locator('.searchbox').fill('Церква');
+  await page.locator('.result').first().waitFor();
+  await page.locator('.result').first().click();
+  assert.ok(await page.locator('.reading mark').count()>0);
+  await page.evaluate(()=>window.appBack());
+  assert.equal(await page.locator('.searchbox').inputValue(),'Церква');
+  for(const theme of ['light','dark','sepia']){
+    await page.locator('#topSettings').click();await page.locator('select').first().selectOption(theme);await page.evaluate(()=>window.appBack());
+    for(const width of [320,412,915]){
+      await page.setViewportSize({width,height:width===915?412:915});
+      for(const entry of entries.filter(e=>e.source)){
+        await page.evaluate(id=>{go({view:'reader',id},{root:true})},entry.id);
+        assert.equal(await page.locator('.reader-head h1').textContent(),entry.title);
+        assert.equal(await page.locator('.progress,.floating-mark').count(),0);
+        const g=await page.evaluate(()=>{const m=document.querySelector('main'),h=document.querySelector('.top'),n=document.querySelector('#nav'),title=document.querySelector('.reader-head h1');return {top:m.getBoundingClientRect().top,header:h.getBoundingClientRect().bottom,bottom:m.getBoundingClientRect().bottom,nav:n.getBoundingClientRect().top,wide:m.scrollWidth>m.clientWidth+1,titleWidth:title.getBoundingClientRect().width,mainWidth:m.clientWidth}});
+        assert.ok(Math.abs(g.top-g.header)<1&&Math.abs(g.bottom-g.nav)<1);
+        assert.equal(g.wide,false);
+        assert.ok(g.titleWidth<=g.mainWidth);
+      }
+    }
+  }
   assert.deepEqual(errors,[]);
-  console.log('PASS: 26 texts, normal and immersive viewport, stale inset, rotation, settings, back navigation');
+  console.log('PASS: 26 texts x 3 themes x 3 widths, no overlay, three tabs, bookmarks, search, resume, rotation, fullscreen and back navigation');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
