@@ -9,7 +9,7 @@ let state;try{state={...defaults,...JSON.parse(localStorage.getItem('apostolic-v
 let focusMode=false; const focusButton=document.getElementById('focusReader');
 let route={view:'home'}, stack=[], searchTerm='', toastTimer, scrollTimer, selection=null;
 function persist(){try{localStorage.setItem('apostolic-v2',JSON.stringify(state))}catch(e){}}
-function theme(){document.body.dataset.theme=state.theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):state.theme;document.documentElement.style.setProperty('--size',state.size+'px');document.documentElement.style.setProperty('--leading',state.leading);document.documentElement.style.setProperty('--reader',state.font==='sans'?'system-ui,sans-serif':"Georgia,'Noto Serif',serif")}
+function theme(){document.body.dataset.theme=state.theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):state.theme;if(window.FathersAndroid&&typeof window.FathersAndroid.theme==='function')window.FathersAndroid.theme(document.body.dataset.theme);document.documentElement.style.setProperty('--size',state.size+'px');document.documentElement.style.setProperty('--leading',state.leading);document.documentElement.style.setProperty('--reader',state.font==='sans'?'system-ui,sans-serif':"Georgia,'Noto Serif',serif")}
 const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',theme);else if(mq.addListener)mq.addListener(theme);theme();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function button(text,cls,fn){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
