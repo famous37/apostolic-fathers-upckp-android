@@ -13,3 +13,42 @@ nav{padding:8px 12px 9px;gap:6px}nav button{padding:7px 1px;min-height:57px;bord
 .searchbox{border-radius:17px;min-height:54px;padding:14px 16px}.searchbox:focus{outline:2px solid var(--gold);outline-offset:1px}.result{padding:16px 11px}.setting{min-height:60px}.setting select{border-radius:12px}.empty{padding:44px 15px;line-height:1.7}.chip{min-height:44px;border-radius:13px}.reader-position{font-size:11px;color:var(--muted);margin:10px 0 0;font-variant-numeric:tabular-nums}.home-actions{display:flex;gap:10px;margin-top:14px}.home-actions button{flex:1;text-align:center}
 @media(min-width:700px){main{padding:28px 40px 48px}.hero{padding:32px;min-height:235px}.hero h1{font-size:46px}.hero:after{width:220px;height:220px;right:18px;top:0}.reader-head h1{font-size:37px}}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,color .12s}}
+
+/* Shared Bible visual language — 2.0.0-beta.3 */
+:root{--bg:#faf8f2;--surface:#fffdf8;--ink:#202d26;--muted:#526359;--line:#dbdfd4;--green:#315849;--gold:#805f2b;--accent:#e8eee4;--hero:#25463c;--heroink:#faf5e8;--size:22px;--leading:1.62;--reader:Georgia,"Noto Serif",serif}
+body[data-theme=dark]{--bg:#17201c;--surface:#202b25;--ink:#edf0e6;--muted:#b7c3b4;--line:#39483d;--green:#b2d9bf;--gold:#dbc18a;--accent:#2d3e34;--hero:#294238}
+body[data-theme=sepia]{--bg:#eee1c7;--surface:#f8edd7;--ink:#3a2b1a;--muted:#79664b;--line:#d8c5a4;--green:#675239;--gold:#795027;--accent:#e9d5b0;--hero:#4d4834}
+body{font-family:system-ui,Roboto,"Noto Sans",sans-serif;-webkit-tap-highlight-color:transparent}
+header{height:60px;padding:0 clamp(12px,4vw,28px);background:var(--bg);gap:4px}
+.brand{font:600 clamp(17px,5vw,25px)/1.12 Georgia,"Noto Serif",serif;letter-spacing:-.035em;gap:9px}
+.brand-icon{width:34px;height:34px;border-radius:8px}.brand-title small{font:600 10px/1.15 system-ui,sans-serif;letter-spacing:.06em;margin-top:3px}
+.icon{min-width:44px;min-height:44px;padding:6px;display:grid;place-items:center;border-radius:50%;color:var(--green);font-size:21px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{min-height:0;padding:clamp(16px,4vw,30px) clamp(16px,5vw,34px) 32px}
+h1{font:500 clamp(30px,7vw,44px)/1.12 Georgia,"Noto Serif",serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+h2{font-size:19px}.eyebrow{font-size:12px;letter-spacing:.055em;text-transform:none}
+.hero{background:var(--hero);color:var(--heroink);padding:22px;min-height:205px;border-radius:18px;box-shadow:none}
+.hero h1{font-size:clamp(32px,7vw,48px);max-width:82%;margin:7px 0 9px}
+.hero .eyebrow{color:#e4d5ab}.hero p:not(.eyebrow){color:var(--heroink);font-size:15px;max-width:83%}
+.hero:after{background:url('ichthys.svg') center/contain no-repeat;width:34%;height:83%;right:1%;top:8%;opacity:.20;transform:none;pointer-events:none}
+.primary,.hero .primary{background:#152c2529;color:var(--heroink);border:1px solid #e4d7b749;min-height:44px;border-radius:9px;font-size:14px;font-weight:600}
+.panel,.listbox{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.panel{padding:14px 0;border-block:1px solid var(--line)}
+.item{min-height:61px;padding:13px 3px;gap:11px;border-radius:0}.item strong{font-size:16px;font-weight:600;line-height:1.4}.item small{font-size:13px}
+.item .symbol{background:none;color:var(--green);flex-basis:28px;height:32px;border-radius:0}.item .symbol .ico{width:23px;height:23px}.item .chev{color:var(--muted);display:grid;place-items:center}.item .chev .ico{width:17px;height:17px}
+.section-title button,.chip,.bookmark-row .delete{color:var(--green)}.chip{background:transparent;border:1px solid var(--line);border-radius:12px;font-size:14px;min-height:44px}
+nav{background:var(--surface);padding:5px 6px;gap:3px}nav button{min-height:52px;max-width:160px;padding:0;display:grid;place-items:center;font-size:0!important;border-radius:12px;color:var(--muted)}
+nav button .nav-icon{display:grid;place-items:center;width:49px;height:32px;border-radius:18px;margin:0}nav button .nav-icon svg{width:23px;height:23px}
+nav button[aria-current=page]{background:none;color:var(--green)}nav button[aria-current=page] .nav-icon{background:var(--accent)}
+.reader-head{padding:4px 0 15px;margin-bottom:18px}.reader-head h1{font-size:clamp(28px,6.5vw,37px)}
+.reading{max-width:680px;padding:0;font-size:var(--size);line-height:var(--leading)}.para{margin:0 0 1em;hyphens:none;scroll-margin-top:12px}.para.heading{margin-top:1.5em;color:var(--green)}.para.saved{border-left-color:var(--green)}
+.progress{top:60px;height:2px;background:var(--line)}.progress i{background:var(--green)}.reader-foot{margin-bottom:16px}.reader-mode main{padding-bottom:74px}
+.floating-mark{display:flex;align-items:center;gap:7px;bottom:12px;right:16px;border-radius:22px;background:var(--surface);border-color:var(--line);box-shadow:0 3px 12px #0002;color:var(--green)}
+.searchbox{min-height:49px;border-radius:12px;font-size:16px}.result{padding:14px 3px}.result p{font-size:15px}.setting select{border-radius:10px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--green);outline-offset:-2px}button:active{background:var(--accent)}nav button:active,nav button[aria-current=page]:active{background:none}nav button:active .nav-icon{background:var(--accent)}
+#focusReader[hidden]{display:none!important}
+body.focus-reader header{height:0;border:0;padding:0;overflow:visible}body.focus-reader header>*:not(#focusReader){display:none!important}body.focus-reader #focusReader{position:fixed;right:12px;top:10px;z-index:10;background:var(--surface);border:1px solid var(--line)}body.focus-reader .progress{top:0}body.focus-reader main{padding-top:62px}
+@media(min-width:700px){.hero{padding:24px 30px;min-height:215px}.hero:after{width:27%;height:88%;right:3%;top:6%}}
+@media(max-width:355px){header{padding:0 7px}.brand-icon{width:27px;height:27px}.brand{font-size:16px;gap:5px}.icon{min-width:40px}.hero{padding:17px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s ease,color .15s ease}button:active:not(:disabled){opacity:.88}nav button:active{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
