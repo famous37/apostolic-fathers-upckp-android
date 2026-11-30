@@ -61,8 +61,6 @@ h3{font-size:18px}
 .para.flash{background:var(--accent);border-radius:5px}
 .reader-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding-top:14px;margin-top:20px}
 .reader-foot button{min-width:0}
-.inline-mark{display:inline-flex;max-width:100%;width:max-content;margin:0 0 12px;color:var(--green)}
-.toolbar .inline-mark{margin:0}
 .searchbox{display:block;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:49px;font-size:17px;margin-bottom:16px}
 .result{display:block;width:100%;padding:14px 2px;border-bottom:1px solid var(--line);text-align:start}
 .result strong{display:block;font-size:18px;font-weight:650;margin-bottom:5px}
@@ -78,7 +76,7 @@ mark{background:#e1c276;color:#2e2516;border-radius:2px}
 .bookmark-row .item{flex:1;border:0}
 .bookmark-row .delete{padding:0 12px;color:var(--green)}
 #toast{position:absolute;bottom:calc(var(--safe-bottom) + var(--nav-height) + 12px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;max-width:90%;width:max-content;font-size:14px;z-index:2;pointer-events:none}
-body.focus-reader .top,body.focus-reader #nav,body.focus-reader .inline-mark,body.focus-reader .reader-head .toolbar,body.focus-reader .reader-position,body.focus-reader .reader-foot,body.focus-reader #toast{display:none!important}
+body.focus-reader .top,body.focus-reader #nav,body.focus-reader .paragraph-actions,body.focus-reader .reader-head .toolbar,body.focus-reader .reader-position,body.focus-reader .reader-foot,body.focus-reader #toast{display:none!important}
 body.focus-reader main{padding:10px clamp(20px,5vw,42px) 16px;scroll-padding:0}
 body.focus-reader .reader-head{margin-bottom:20px}
 body.focus-reader .para.saved,body.focus-reader .para.flash{background:transparent}
@@ -90,3 +88,13 @@ body.focus-reader mark{background:transparent;color:inherit}
 @media(orientation:landscape){:root{--top-height:48px;--nav-height:46px}.top-inner{max-width:900px;padding-inline:clamp(12px,4vw,40px)}.brand{font-size:22px;gap:8px}.icon{min-width:44px;min-height:44px}main{padding:14px clamp(22px,7vw,70px) 20px}main>*{max-width:800px}.reading{max-width:min(720px,65ch)}.reader-head{margin-bottom:18px}.reader-head h1{font-size:30px}.item{min-height:54px;padding-block:10px}body.focus-reader main{padding:8px clamp(22px,7vw,70px) 14px}}
 @media(prefers-reduced-motion:no-preference){main.entering>*{animation:appear 140ms var(--motion) both}@keyframes appear{from{opacity:.75}to{opacity:1}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active,#nav button:active .nav-icon{transform:none!important}}
+
+/* RC3: contextual paragraph actions, no text labels or floating overlay. */
+.para.selected{background:var(--accent);border-radius:5px}
+.paragraph-actions{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin:-.55em 0 .9em;padding:2px 5px;border:1px solid var(--line);border-radius:13px;background:var(--surface);font-family:var(--ui)}
+.paragraph-action{width:44px;height:44px;min-width:44px;min-height:44px;padding:9px;border-radius:9px;color:var(--green)}
+.paragraph-action .ico{width:25px;height:25px}
+.paragraph-action[aria-pressed=true] .ico{fill:var(--green)}
+.paragraph-action[aria-pressed=true] .ico path{stroke:var(--green)}
+.paragraph-action:not(:disabled):active{background:var(--accent);transform:scale(.94)}
+body.focus-reader .para.selected{background:transparent}

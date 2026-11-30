@@ -1,6 +1,11 @@
 package ua.famous37.apostolicfathers;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.Toast;
 import android.content.res.Configuration;
 import android.webkit.JavascriptInterface;
 import android.os.Bundle;
@@ -119,6 +124,24 @@ public final class MainActivity extends Activity {
         decor.setSystemUiVisibility(dark ? flags & ~mask : flags | mask);
     }
     public final class ThemeBridge {
+        @JavascriptInterface public void copy(String text) {
+            if (text == null || text.isEmpty()) return;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (clipboard == null) return;
+                clipboard.setPrimaryClip(ClipData.newPlainText("Апостольські мужі", text));
+                if (Build.VERSION.SDK_INT < 33) Toast.makeText(MainActivity.this, "Скопійовано", Toast.LENGTH_SHORT).show();
+            });
+        }
+        @JavascriptInterface public void share(String text) {
+            if (text == null || text.isEmpty()) return;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(send, "Поділитися уривком"));
+            });
+        }
         @JavascriptInterface public void fullscreen(boolean enabled) { runOnUiThread(() -> applyFullscreen(enabled)); }
         @JavascriptInterface public boolean systemDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
         @JavascriptInterface public void theme(String theme) {
