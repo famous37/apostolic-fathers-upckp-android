@@ -18,8 +18,10 @@ public final class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private boolean handlingBack;
+    private int safeTop, safeBottom;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
@@ -28,13 +30,31 @@ public final class MainActivity extends Activity {
         applyTheme((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES ? "dark" : "light");
         root.addView(web, new FrameLayout.LayoutParams(-1,-1));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int left, right, keyboard = 0;
             if (Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets s = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-                v.setPadding(s.left,s.top,s.right,s.bottom);
-            } else v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
-            return insets;
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                safeTop = bars.top;
+                safeBottom = bars.bottom;
+                left = bars.left;
+                right = bars.right;
+                if (insets.isVisible(WindowInsets.Type.ime())) {
+                    keyboard = insets.getInsets(WindowInsets.Type.ime()).bottom;
+                    if (keyboard > safeBottom) safeBottom = 0;
+                }
+            } else {
+                left = insets.getSystemWindowInsetLeft();
+                right = insets.getSystemWindowInsetRight();
+                safeTop = insets.getSystemWindowInsetTop();
+                safeBottom = insets.getStableInsetBottom();
+                int bottom = insets.getSystemWindowInsetBottom();
+                if (bottom > safeBottom) { keyboard = bottom; safeBottom = 0; }
+            }
+            v.setPadding(left, 0, right, keyboard);
+            sendInsets();
+            return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();
         });
         setContentView(root);
+        root.requestApplyInsets();
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -44,15 +64,21 @@ public final class MainActivity extends Activity {
         settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setBlockNetworkLoads(true);
         web.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView v, String url) { sendInsets(); }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return true; }
         });
         web.addJavascriptInterface(new ThemeBridge(), "FathersAndroid");
         web.loadUrl("file:///android_asset/index.html");
     }
+    private void sendInsets() {
+        if (web == null) return;
+        float density = getResources().getDisplayMetrics().density;
+        web.evaluateJavascript("document.documentElement.style.setProperty('--safe-top','" + (safeTop / density) + "px');document.documentElement.style.setProperty('--safe-bottom','" + (safeBottom / density) + "px');", null);
+    }
     private void applyTheme(String theme) {
         boolean dark = "dark".equals(theme);
-        int color = Color.parseColor(dark ? "#17201c" : "sepia".equals(theme) ? "#eee1c7" : "#faf8f2");
+        int color = Color.parseColor(dark ? "#241c17" : "sepia".equals(theme) ? "#e9d7b8" : "#f3ead8");
         root.setBackgroundColor(color);
         if (web != null) web.setBackgroundColor(color);
         if (Build.VERSION.SDK_INT >= 29) {
@@ -66,6 +92,7 @@ public final class MainActivity extends Activity {
         decor.setSystemUiVisibility(dark ? flags & ~mask : flags | mask);
     }
     public final class ThemeBridge {
+        @JavascriptInterface public boolean systemDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
         @JavascriptInterface public void theme(String theme) {
             if ("light".equals(theme) || "dark".equals(theme) || "sepia".equals(theme))
                 runOnUiThread(() -> applyTheme(theme));
