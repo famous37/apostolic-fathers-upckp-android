@@ -1,6 +1,6 @@
-:root{color-scheme:light;--bg:#f3ead8;--surface:#fbf2e2;--ink:#2b1b13;--muted:#594534;--line:#d7c5ab;--green:#62401f;--gold:#704817;--accent:#e8d7ba;--hero:#523828;--heroink:#f8e7c6;--chrome:rgba(243,234,216,.56);--moving:rgba(243,234,216,.32);--size:23px;--leading:1.62;--reader:Georgia,"Noto Serif",serif;--ui:Roboto,"Noto Sans",system-ui,sans-serif;--top-height:58px;--nav-height:54px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--motion:cubic-bezier(.2,.75,.25,1)}
-body[data-theme=dark]{color-scheme:dark;--bg:#241c17;--surface:#30251d;--ink:#faecd8;--muted:#d7c3aa;--line:#4c3b2d;--green:#edc991;--gold:#efcf9e;--accent:#443327;--hero:#493223;--heroink:#f8e7c6;--chrome:rgba(36,28,23,.56);--moving:rgba(36,28,23,.32)}
-body[data-theme=sepia]{color-scheme:light;--bg:#e9d7b8;--surface:#f4e5ca;--ink:#2b1b10;--muted:#594128;--line:#cbb18c;--green:#68401e;--gold:#6c421c;--accent:#dac29e;--hero:#523828;--chrome:rgba(233,215,184,.60);--moving:rgba(233,215,184,.35)}
+:root{color-scheme:light;--bg:#f3ead8;--surface:#fbf2e2;--ink:#2b1b13;--muted:#594534;--line:#d7c5ab;--green:#62401f;--gold:#704817;--accent:#e8d7ba;--hero:#523828;--heroink:#f8e7c6;--chrome:rgba(243,234,216,.72);--moving:rgba(243,234,216,.48);--size:23px;--leading:1.62;--reader:Georgia,"Noto Serif",serif;--ui:Roboto,"Noto Sans",system-ui,sans-serif;--top-height:58px;--nav-height:54px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--motion:cubic-bezier(.2,.75,.25,1)}
+body[data-theme=dark]{color-scheme:dark;--bg:#241c17;--surface:#30251d;--ink:#faecd8;--muted:#d7c3aa;--line:#4c3b2d;--green:#edc991;--gold:#efcf9e;--accent:#443327;--hero:#493223;--heroink:#f8e7c6;--chrome:rgba(36,28,23,.72);--moving:rgba(36,28,23,.48)}
+body[data-theme=sepia]{color-scheme:light;--bg:#e9d7b8;--surface:#f4e5ca;--ink:#2b1b10;--muted:#594128;--line:#cbb18c;--green:#68401e;--gold:#6c421c;--accent:#dac29e;--hero:#523828;--chrome:rgba(233,215,184,.72);--moving:rgba(233,215,184,.48)}
 /* RC2: layout in normal document flow. The reader alone scrolls. */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -98,3 +98,20 @@ body.focus-reader mark{background:transparent;color:inherit}
 .paragraph-action[aria-pressed=true] .ico path{stroke:var(--green)}
 .paragraph-action:not(:disabled):active{background:var(--accent);transform:scale(.94)}
 body.focus-reader .para.selected{background:transparent}
+
+/* RC4: intentional glass chrome over a single scrolling viewport.
+   Insets are counted once; no separate progress or fixed content overlays. */
+body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--safe-top) + var(--top-height)) minmax(0,1fr) calc(var(--safe-bottom) + var(--nav-height));--page-top:20px;--page-bottom:24px;isolation:isolate}
+main{grid-column:1;grid-row:1 / 4;z-index:0;min-height:0;padding-top:calc(var(--safe-top) + var(--top-height) + var(--page-top));padding-bottom:calc(var(--safe-bottom) + var(--nav-height) + var(--page-bottom));scroll-padding-top:calc(var(--safe-top) + var(--top-height) + 10px);scroll-padding-bottom:calc(var(--safe-bottom) + var(--nav-height) + 10px)}
+.top,#nav{grid-column:1;position:relative;z-index:1;min-height:0;background:var(--bg);border-color:transparent;transition:background-color 180ms var(--motion),border-color 180ms var(--motion)}
+.top{grid-row:1;height:100%;border-bottom:0}
+#nav{grid-row:3;height:100%;border-top:0}
+@supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))){
+  .top,#nav{background:var(--chrome);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  body.is-scrolling .top,body.is-scrolling #nav{background:var(--moving)}
+}
+body.focus-reader{grid-template-rows:minmax(0,1fr)}
+body.focus-reader main{grid-row:1;padding:10px clamp(20px,5vw,42px) 16px;scroll-padding:0}
+@media(orientation:landscape){body{--page-top:14px;--page-bottom:20px}body.focus-reader main{padding:8px clamp(22px,7vw,70px) 14px}}
+@media(prefers-reduced-transparency:reduce){.top,#nav,body.is-scrolling .top,body.is-scrolling #nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.top,#nav{transition:none!important}}
