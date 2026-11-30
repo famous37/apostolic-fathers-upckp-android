@@ -6,8 +6,8 @@ android {
         applicationId 'ua.famous37.apostolicfathers'
         minSdk 24
         targetSdk 36
-        versionCode 20002
-        versionName '2.0.0-beta.3'
+        versionCode 20003
+        versionName '2.0.0-beta.4'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
