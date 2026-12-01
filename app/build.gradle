@@ -6,8 +6,8 @@ android {
         applicationId 'ua.famous37.apostolicfathers'
         minSdk 24
         targetSdk 36
-        versionCode 20013
-        versionName '2.0.0-beta.6'
+        versionCode 20014
+        versionName '2.0.0-beta.7'
     }
     def signingPath = System.getenv('ANDROID_KEYSTORE_PATH')
     if (signingPath) {

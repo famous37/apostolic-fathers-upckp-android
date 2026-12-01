@@ -26,6 +26,7 @@ public final class MainActivity extends Activity {
     private boolean immersive;
     private volatile boolean english;
     private int safeTop, safeBottom;
+    private boolean updateRunning;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
@@ -84,6 +85,7 @@ public final class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new ThemeBridge(), "FathersAndroid");
         web.loadUrl("file:///android_asset/index.html");
+        UpdateChecker.schedule(this);
     }
     private void sendInsets() {
         if (web == null) return;
@@ -133,6 +135,16 @@ public final class MainActivity extends Activity {
             english = "en".equals(language);
             getSharedPreferences("reader_language", MODE_PRIVATE).edit().putString("language", language).apply();
         }
+        @JavascriptInterface public String getUpdateState() { return UpdateChecker.state(MainActivity.this).toString(); }
+        @JavascriptInterface public void checkForUpdates() { runOnUiThread(() -> checkUpdates(true)); }
+        @JavascriptInterface public void openUpdate() {
+            runOnUiThread(() -> {
+                String url = UpdateChecker.state(MainActivity.this).optString("url");
+                if (!UpdateChecker.validDownload(url)) return;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); }
+                catch (android.content.ActivityNotFoundException ignored) { Toast.makeText(MainActivity.this, english ? "No browser available" : "Немає браузера", Toast.LENGTH_SHORT).show(); }
+            });
+        }
         @JavascriptInterface public void copy(String text) {
             if (text == null || text.isEmpty()) return;
             runOnUiThread(() -> {
@@ -171,6 +183,31 @@ public final class MainActivity extends Activity {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus && immersive && root != null) applyFullscreen(true);
     }
+    private void publishUpdateState() {
+        if (web != null && !isDestroyed()) web.evaluateJavascript("window.onUpdateState && window.onUpdateState(" + UpdateChecker.state(this).toString() + ")", null);
+    }
+    private void checkUpdates(boolean manual) {
+        if (updateRunning) return;
+        updateRunning = true;
+        new Thread(() -> {
+            UpdateChecker.check(getApplicationContext(), manual);
+            runOnUiThread(() -> {
+                updateRunning = false;
+                if (isDestroyed()) return;
+                publishUpdateState();
+                org.json.JSONObject result = UpdateChecker.state(this);
+                if ("available".equals(result.optString("status"))) {
+                    android.content.SharedPreferences prefs = getSharedPreferences("update_ui", MODE_PRIVATE);
+                    String version = result.optString("version");
+                    if (!version.equals(prefs.getString("notified", ""))) {
+                        prefs.edit().putString("notified", version).apply();
+                        Toast.makeText(this, english ? "Update available: " + version : "Доступне оновлення: " + version, Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+        }, "release-check").start();
+    }
+    @Override protected void onResume() { super.onResume(); checkUpdates(false); }
     @Override protected void onPause() { web.evaluateJavascript("window.saveReading && window.saveReading()", null); super.onPause(); }
     @Override protected void onDestroy() { if(web!=null) { web.removeJavascriptInterface("FathersAndroid"); web.destroy(); web=null; } super.onDestroy(); }
 }
