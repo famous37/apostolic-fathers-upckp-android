@@ -50,10 +50,9 @@ h3{font-size:18px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:11px;padding:7px 12px;min-height:44px;font-size:15px;font-weight:600;color:var(--green);background:transparent;max-width:100%}
 .chip .ico{width:20px;height:20px}
-.reader-head{margin-bottom:25px}
+.reader-head{margin-bottom:16px}
 .reader-head h1{font-size:clamp(27px,6.1vw,35px);font-weight:600;line-height:1.2}
 .reader-head .toolbar{margin-top:12px}
-.reader-position{font-size:13px;color:var(--muted);margin:10px 0 0;font-variant-numeric:tabular-nums}
 .reading{max-width:min(680px,65ch);font:400 var(--size)/var(--leading) var(--reader);overflow-wrap:break-word;user-select:text;color:var(--ink)}
 .para{margin:0 0 1em;white-space:pre-wrap;scroll-margin-top:4px}
 .para.heading{font-weight:600;color:var(--ink);margin-top:1.5em}
@@ -76,7 +75,7 @@ mark{background:#e1c276;color:#2e2516;border-radius:2px}
 .bookmark-row .item{flex:1;border:0}
 .bookmark-row .delete{padding:0 12px;color:var(--green)}
 #toast{position:absolute;bottom:calc(var(--safe-bottom) + var(--nav-height) + 12px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;max-width:90%;width:max-content;font-size:14px;z-index:2;pointer-events:none}
-body.focus-reader .top,body.focus-reader #nav,body.focus-reader .paragraph-actions,body.focus-reader .reader-head .toolbar,body.focus-reader .reader-position,body.focus-reader .reader-foot,body.focus-reader #toast{display:none!important}
+body.focus-reader .top,body.focus-reader #nav,body.focus-reader .paragraph-actions,body.focus-reader .reader-head .toolbar,body.focus-reader .reader-foot,body.focus-reader #toast{display:none!important}
 body.focus-reader main{padding:10px clamp(20px,5vw,42px) 16px;scroll-padding:0}
 body.focus-reader .reader-head{margin-bottom:20px}
 body.focus-reader .para.saved,body.focus-reader .para.flash{background:transparent}

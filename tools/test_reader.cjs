@@ -22,7 +22,8 @@ const fs=require('node:fs');
   await page.evaluate(()=>window.updateSafeInsets(58,24));
   async function bounds(){return page.evaluate(()=>{const e=document.querySelector('main'),m=e.getBoundingClientRect(),s=getComputedStyle(e);return {top:m.top,bottom:m.bottom,height:innerHeight,header:document.querySelector('.top').getBoundingClientRect().bottom,nav:document.querySelector('#nav').getBoundingClientRect().top,padTop:parseFloat(s.paddingTop),padBottom:parseFloat(s.paddingBottom),scrollTopPad:parseFloat(s.scrollPaddingTop),scrollBottomPad:parseFloat(s.scrollPaddingBottom)}})}
   let b=await bounds();assert.equal(b.top,0);assert.equal(b.bottom,b.height);assert.ok(b.padTop>=b.header+10&&b.padBottom>=b.height-b.nav+10);assert.ok(b.scrollTopPad>=b.header&&b.scrollBottomPad>=b.height-b.nav);
-  assert.equal(await page.locator('.progress,.floating-mark').count(),0);
+  assert.equal(await page.locator('.progress,.floating-mark,.reader-position,#reader-position').count(),0);
+        assert.equal(await page.getByText(/^Прочитано\s+\d+%$/).count(),0);
   assert.equal(await page.locator('#nav [aria-current=page]').getAttribute('data-view'),'library');
   const glass=await page.evaluate(()=>{const e=document.querySelector('.top'),n=document.querySelector('#nav');return [getComputedStyle(e).backgroundColor,getComputedStyle(n).backgroundColor]});
   assert.ok(glass.every(c=>c.startsWith('rgba(')&&Number(c.split(',').pop().replace(')',''))<1),JSON.stringify(glass));
@@ -85,7 +86,8 @@ const fs=require('node:fs');
       for(const entry of entries.filter(e=>e.source)){
         await page.evaluate(id=>{go({view:'reader',id},{root:true})},entry.id);
         assert.equal(await page.locator('.reader-head h1').textContent(),entry.title);
-        assert.equal(await page.locator('.progress,.floating-mark').count(),0);
+        assert.equal(await page.locator('.progress,.floating-mark,.reader-position,#reader-position').count(),0);
+        assert.equal(await page.getByText(/^Прочитано\s+\d+%$/).count(),0);
         const g=await page.evaluate(()=>{const m=document.querySelector('main'),h=document.querySelector('.top'),n=document.querySelector('#nav'),title=document.querySelector('.reader-head h1');return {top:m.getBoundingClientRect().top,header:h.getBoundingClientRect().bottom,bottom:m.getBoundingClientRect().bottom,nav:n.getBoundingClientRect().top,wide:m.scrollWidth>m.clientWidth+1,titleWidth:title.getBoundingClientRect().width,mainWidth:m.clientWidth,height:innerHeight,padTop:parseFloat(getComputedStyle(m).paddingTop),padBottom:parseFloat(getComputedStyle(m).paddingBottom)}});
         assert.equal(g.top,0);assert.equal(g.bottom,g.height);assert.ok(g.padTop>=g.header+10&&g.padBottom>=g.height-g.nav+10);
         assert.equal(g.wide,false);
