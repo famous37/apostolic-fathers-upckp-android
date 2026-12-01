@@ -13,7 +13,7 @@ const fs=require('node:fs');
  try{
   const page=await browser.newPage({viewport:{width:412,height:915},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(()=>{window.actionCalls=[];window.FathersAndroid={copy:text=>window.actionCalls.push({action:'copy',text}),share:text=>window.actionCalls.push({action:'share',text}),systemDark:()=>false,theme:()=>{},fullscreen:()=>{},getLanguage:()=>localStorage.getItem('native-language')||'',setLanguage:l=>localStorage.setItem('native-language',l),getUpdateState:()=>JSON.stringify(window.mockUpdate||{status:'current'}),checkForUpdates:()=>{window.mockUpdate={status:'available',version:'2.0.0-beta.8'};window.onUpdateState(window.mockUpdate)},openUpdate:()=>{window.openedUpdate=true}}});
+  await page.addInitScript(()=>{window.actionCalls=[];window.FathersAndroid={copy:text=>window.actionCalls.push({action:'copy',text}),share:text=>window.actionCalls.push({action:'share',text}),systemDark:()=>false,theme:()=>{},fullscreen:()=>{},getLanguage:()=>localStorage.getItem('native-language')||'',setLanguage:l=>localStorage.setItem('native-language',l),getUpdateState:()=>JSON.stringify(window.mockUpdate||{status:'current'}),checkForUpdates:()=>{window.mockUpdate={status:'available',version:'2.0.0-beta.8'};window.onUpdateState(window.mockUpdate)},openUpdate:()=>{window.openedUpdate=true},openPrivacyPolicy:()=>{window.openedPrivacy=true}}});
   await page.goto(pathToFileURL(path.join(assets,'index.html')).href);
   assert.deepEqual(await page.locator('#nav button').evaluateAll(bs=>bs.map(b=>b.dataset.view)),['library','search','bookmarks']);
   assert.equal(await page.locator('main h1').textContent(),'Бібліотека');
@@ -28,6 +28,8 @@ const fs=require('node:fs');
   assert.equal(await page.locator('#nav [data-view=search]').getAttribute('aria-label'),'Search');
   await page.locator('#topSettings').click();
   assert.match(await page.locator('.edition-credits').textContent(),/Lightfoot.*Harmer/);
+  await page.locator('#open-privacy-policy').click();
+  assert.equal(await page.evaluate(()=>window.openedPrivacy),true);
   await page.locator('#check-update').click();
   assert.match(await page.locator('#update-status').textContent(),/2.0.0-beta.8/);
   await page.locator('#download-update').click();

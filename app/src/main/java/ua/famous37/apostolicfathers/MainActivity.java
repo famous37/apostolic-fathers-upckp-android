@@ -176,6 +176,13 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public boolean updatesEnabled() { return !BuildConfig.PLAY_DISTRIBUTION; }
         @JavascriptInterface public String getUpdateState() { return UpdateChecker.state(MainActivity.this).toString(); }
         @JavascriptInterface public void checkForUpdates() { runOnUiThread(() -> checkUpdates(true)); }
+        @JavascriptInterface public void openPrivacyPolicy() {
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://famous37.github.io/kalendar-upckp-android/privacy-apostolic-fathers.html"))); }
+                catch (android.content.ActivityNotFoundException ignored) { Toast.makeText(MainActivity.this, english ? "No browser available" : "Немає браузера", Toast.LENGTH_SHORT).show(); }
+            });
+        }
         @JavascriptInterface public void openUpdate() {
             if (BuildConfig.PLAY_DISTRIBUTION) return;
             runOnUiThread(() -> {
