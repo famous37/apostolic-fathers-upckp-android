@@ -95,6 +95,9 @@ final class UpdateChecker {
         }finally{if(conn!=null)conn.disconnect();}
         p.edit().putString("result",out.toString()).apply();
     }
+    // Play builds intentionally omit RECEIVE_BOOT_COMPLETED and never schedule this job.
+    // Lint cannot infer the distribution and runtime permission guard below.
+    @android.annotation.SuppressLint("MissingPermission")
     static void schedule(Context c){
         if (BuildConfig.PLAY_DISTRIBUTION || c.checkSelfPermission(android.Manifest.permission.RECEIVE_BOOT_COMPLETED) != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         try{
