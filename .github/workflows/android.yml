@@ -1,7 +1,7 @@
 name: Android build
 on:
   push:
-    branches: [main]
+    branches: [main, feature/bilingual-apostolic-fathers]
     tags: ['v*']
   workflow_dispatch:
 permissions:
@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Import public-domain English library
+        run: python3 tools/import_english.py
       - name: Import prepared source archive
         id: import
         shell: bash
