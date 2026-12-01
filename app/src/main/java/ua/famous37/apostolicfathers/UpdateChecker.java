@@ -96,6 +96,7 @@ final class UpdateChecker {
         p.edit().putString("result",out.toString()).apply();
     }
     static void schedule(Context c){
+        if (BuildConfig.PLAY_DISTRIBUTION || c.checkSelfPermission(android.Manifest.permission.RECEIVE_BOOT_COMPLETED) != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         try{
             JobScheduler scheduler=(JobScheduler)c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if(scheduler!=null&&scheduler.getPendingJob(7310)==null)
