@@ -24,6 +24,7 @@ public final class MainActivity extends Activity {
     private FrameLayout root;
     private boolean handlingBack;
     private boolean immersive;
+    private volatile boolean english;
     private int safeTop, safeBottom;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -124,14 +125,15 @@ public final class MainActivity extends Activity {
         decor.setSystemUiVisibility(dark ? flags & ~mask : flags | mask);
     }
     public final class ThemeBridge {
+        @JavascriptInterface public void setLanguage(String language) { english = "en".equals(language); }
         @JavascriptInterface public void copy(String text) {
             if (text == null || text.isEmpty()) return;
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 if (clipboard == null) return;
-                clipboard.setPrimaryClip(ClipData.newPlainText("Апостольські мужі", text));
-                if (Build.VERSION.SDK_INT < 33) Toast.makeText(MainActivity.this, "Скопійовано", Toast.LENGTH_SHORT).show();
+                clipboard.setPrimaryClip(ClipData.newPlainText(english ? "Apostolic Fathers" : "Апостольські мужі", text));
+                if (Build.VERSION.SDK_INT < 33) Toast.makeText(MainActivity.this, english ? "Copied" : "Скопійовано", Toast.LENGTH_SHORT).show();
             });
         }
         @JavascriptInterface public void share(String text) {
@@ -139,7 +141,7 @@ public final class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
-                startActivity(Intent.createChooser(send, "Поділитися уривком"));
+                startActivity(Intent.createChooser(send, english ? "Share passage" : "Поділитися уривком"));
             });
         }
         @JavascriptInterface public void fullscreen(boolean enabled) { runOnUiThread(() -> applyFullscreen(enabled)); }
