@@ -35,7 +35,7 @@ spec = [
     (29, 31, "The Martyrdom of Polycarp", "THE LETTER OF THE SMYRNAEANS OR THE MARTYRDOM OF POLYCARP", r"MartPol\. 22"),
     (1, -1, "Didache: The Teaching of the Twelve Apostles", "THE TEACHING OF THE LORD TO THE GENTILES BY THE TWELVE APOSTLES (also known as\nDIDACHE)", r"Did\. 16"),
     (33, -1, "The Epistle of Barnabas", "THE EPISTLE OF BARNABAS", r"Barn\. 21"),
-    (35, -1, "The Shepherd of Hermas", "THE SHEPHERD OF HERMAS", r"Similitude\s+10|Herm\.Sim\s+10"),
+    (35, -1, "The Shepherd of Hermas", "THE SHEPHERD OF HERMAS", r"Parable\s+10|Similitude\s+10|Herm\.Sim\s+10"),
 ]
 end_heading = "THE EPISTLE TO DIOGNETUS"
 def heading_offset(heading):

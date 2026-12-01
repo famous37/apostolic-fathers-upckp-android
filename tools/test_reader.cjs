@@ -28,6 +28,7 @@ const fs=require('node:fs');
   assert.match(await page.locator('.reading').textContent(),/two ways/i);
   await page.locator('.reading .para').nth(1).click();
   await page.locator('#addmark').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('apostolic-v2-en')).marks.length),1);
   await page.locator('#language').click();
   await page.waitForFunction(()=>document.documentElement.lang==='uk');
   assert.equal(await page.locator('main h1').textContent(),'Бібліотека');

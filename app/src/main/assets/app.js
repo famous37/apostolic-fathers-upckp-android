@@ -9,7 +9,7 @@ document.title=t('Апостольські мужі');
 if(english){document.querySelector('.brand-title').textContent=document.title; document.querySelectorAll('[aria-label]').forEach(e=>e.setAttribute('aria-label',t(e.getAttribute('aria-label'))));}
 if(window.FathersAndroid&&typeof window.FathersAndroid.setLanguage==='function')window.FathersAndroid.setLanguage(language);
 const languageButton=document.getElementById('language');languageButton.textContent=english?'UA':'EN';languageButton.setAttribute('aria-label',english?'Switch to Ukrainian':'Перемкнути на англійську');languageButton.hidden=!Array.isArray(window.BOOKS_EN)||!window.BOOKS_EN.length;
-const chapterPattern=/^\\s*(?:(?:Глава|Розділ)\\s+\\d+|(?:1 Clem\\.|2 Clem\\.|Ign\\w+\\.|PolPhil\\.|MartPol\\.|Did\\.|Barn\\.|Diogn\\.)\\s+(?:\\d+|Prologue)|(?:Vision|Mandate|Similitude|Parable)\\s+\\d+|Herm\\.(?:Vis|Mand|Sim))/u;
+const chapterPattern=/^\s*(?:(?:Глава|Розділ)\s+\d+|(?:1 Clem\.|2 Clem\.|Ign\w+\.|PolPhil\.|MartPol\.|Did\.|Barn\.|Diogn\.)\s+(?:\d+|Prologue)|(?:Vision|Mandate|Similitude|Parable)\s+\d+|Herm\.(?:Vis|Mand|Sim))/u;
 
 const books=english?window.BOOKS_EN:window.BOOKS, byId=new Map(books.map(b=>[b.id,b])), main=document.getElementById('main'), nav=document.getElementById('nav'), back=document.getElementById('back');
 const children=id=>books.filter(b=>b.parent===id), leaves=[];
