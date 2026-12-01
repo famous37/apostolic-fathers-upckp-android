@@ -1,0 +1,30 @@
+name: Remove superseded Beta 3–6 releases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup-beta-3-6.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify replacement and remove only explicitly selected old releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: famous37/apostolic-fathers-upckp-android
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/releases/464611841 --jq .tag_name)" = v2.0.0-beta.7
+          gh api repos/$GH_REPO/releases/464611841 | jq -e '.draft == false and ([.assets[] | select(.size > 0) | .name] | index("Apostolic-Fathers-2.0.0-beta.7-signed.apk") != null and index("Apostolic-Fathers-2.0.0-beta.7-signed.aab") != null)' >/dev/null
+          for pair in 463658831:v2.0.0-beta.3 464496925:v2.0.0-beta.4 464593260:v2.0.0-beta.5 464599806:v2.0.0-beta.6; do
+            id=${pair%%:*}
+            tag=${pair#*:}
+            actual=$(gh api "repos/$GH_REPO/releases/$id" --jq .tag_name)
+            test "$actual" = "$tag"
+          done
+          for id in 463658831 464496925 464593260 464599806; do
+            gh api --method DELETE "repos/$GH_REPO/releases/$id"
+          done
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name'
