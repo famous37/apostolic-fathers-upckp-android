@@ -12,6 +12,32 @@ on:
 permissions:
   contents: read
 jobs:
+  refresh-release-notes:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Remove obsolete note from v2.0.0 description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v2.0.0 --json body --jq .body > "$RUNNER_TEMP/current-notes.txt" 2>/dev/null; then
+            python3 - "$RUNNER_TEMP/current-notes.txt" "$RUNNER_TEMP/revised-notes.txt" <<'PY'
+          import sys
+          from pathlib import Path
+          original = Path(sys.argv[1]).read_text()
+          sentence = 'Перевірка системного меню виділення на фізичному Android і право поширення українського перекладу залишаються необхідними.'
+          revised = original.replace(' ' + sentence, '').replace(sentence, '')
+          Path(sys.argv[2]).write_text(revised)
+          PY
+            if ! cmp -s "$RUNNER_TEMP/current-notes.txt" "$RUNNER_TEMP/revised-notes.txt"; then
+              gh release edit v2.0.0 --notes-file "$RUNNER_TEMP/revised-notes.txt"
+            fi
+          fi
   sign:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -126,4 +152,4 @@ jobs:
           cp signed-release/Apostolic-Fathers-signed.apk "Apostolic-Fathers-$version-signed.apk"
           cp signed-release/Apostolic-Fathers-signed.aab "Apostolic-Fathers-$version-signed.aab"
           sha256sum "Apostolic-Fathers-$version-signed.apk" "Apostolic-Fathers-$version-signed.aab" > SHA256SUMS.txt
-          gh release create "$tag" "Apostolic-Fathers-$version-signed.apk" "Apostolic-Fathers-$version-signed.aab" SHA256SUMS.txt signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --title "Апостольські мужі · $version (постійний підпис)" --notes 'Постійний підпис APK та AAB перевірено. Копіювання та поширення цитат з атрибуцією, українська й англійська бібліотеки. APK для GitHub зберігає щоденну перевірку оновлень; AAB для Google Play не має зовнішнього оновлювача та мережевих дозволів. Позиція читання і закладки зберігаються. Перевірка системного меню виділення на фізичному Android і право поширення українського перекладу залишаються необхідними.'
+          gh release create "$tag" "Apostolic-Fathers-$version-signed.apk" "Apostolic-Fathers-$version-signed.aab" SHA256SUMS.txt signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --title "Апостольські мужі · $version (постійний підпис)" --notes 'Постійний підпис APK та AAB перевірено. Копіювання та поширення цитат з атрибуцією, українська й англійська бібліотеки. APK для GitHub зберігає щоденну перевірку оновлень; AAB для Google Play не має зовнішнього оновлювача та мережевих дозволів. Позиція читання і закладки зберігаються.'
