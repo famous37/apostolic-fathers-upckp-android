@@ -125,7 +125,14 @@ public final class MainActivity extends Activity {
         decor.setSystemUiVisibility(dark ? flags & ~mask : flags | mask);
     }
     public final class ThemeBridge {
-        @JavascriptInterface public void setLanguage(String language) { english = "en".equals(language); }
+        @JavascriptInterface public String getLanguage() {
+            return getSharedPreferences("reader_language", MODE_PRIVATE).getString("language", "");
+        }
+        @JavascriptInterface public void setLanguage(String language) {
+            if (!"en".equals(language) && !"uk".equals(language)) return;
+            english = "en".equals(language);
+            getSharedPreferences("reader_language", MODE_PRIVATE).edit().putString("language", language).apply();
+        }
         @JavascriptInterface public void copy(String text) {
             if (text == null || text.isEmpty()) return;
             runOnUiThread(() -> {
