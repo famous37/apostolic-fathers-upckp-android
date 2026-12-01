@@ -41,7 +41,7 @@ public final class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         root = new FrameLayout(this);
-        web = new WebView(this);
+        web = new ReaderWebView(this);
         applyTheme((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES ? "dark" : "light");
         root.addView(web, new FrameLayout.LayoutParams(-1,-1));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -85,7 +85,45 @@ public final class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new ThemeBridge(), "FathersAndroid");
         web.loadUrl("file:///android_asset/index.html");
-        UpdateChecker.schedule(this);
+        if (!BuildConfig.PLAY_DISTRIBUTION) UpdateChecker.schedule(this);
+    }
+    private final class ReaderWebView extends WebView {
+        ReaderWebView(Context context) { super(context); }
+        @Override public android.view.ActionMode startActionMode(android.view.ActionMode.Callback callback) {
+            return super.startActionMode(wrap(callback));
+        }
+        @Override public android.view.ActionMode startActionMode(android.view.ActionMode.Callback callback, int type) {
+            return super.startActionMode(wrap(callback), type);
+        }
+        private android.view.ActionMode.Callback wrap(android.view.ActionMode.Callback callback) {
+            return callback instanceof SelectionCallback ? callback : new SelectionCallback(callback);
+        }
+        private final class SelectionCallback extends android.view.ActionMode.Callback2 {
+            private final android.view.ActionMode.Callback delegate;
+            private boolean pending, destroyed;
+            SelectionCallback(android.view.ActionMode.Callback delegate) { this.delegate=delegate; }
+            @Override public boolean onCreateActionMode(android.view.ActionMode mode, android.view.Menu menu) { return delegate.onCreateActionMode(mode,menu); }
+            @Override public boolean onPrepareActionMode(android.view.ActionMode mode, android.view.Menu menu) { return delegate.onPrepareActionMode(mode,menu); }
+            @Override public boolean onActionItemClicked(android.view.ActionMode mode, android.view.MenuItem item) {
+                int id=item.getItemId();
+                if(id!=android.R.id.copy && id!=android.R.id.shareText) return delegate.onActionItemClicked(mode,item);
+                if(pending)return true;
+                pending=true;
+                String action=id==android.R.id.copy?"copy":"share";
+                evaluateJavascript("window.copySelectedPassage ? window.copySelectedPassage('"+action+"') : false", value -> {
+                    pending=false;
+                    if(destroyed||isFinishing()||isDestroyed())return;
+                    if("true".equals(value))mode.finish();
+                    else delegate.onActionItemClicked(mode,item);
+                });
+                return true;
+            }
+            @Override public void onDestroyActionMode(android.view.ActionMode mode) { destroyed=true;delegate.onDestroyActionMode(mode); }
+            @Override public void onGetContentRect(android.view.ActionMode mode, View view, android.graphics.Rect rect) {
+                if(delegate instanceof android.view.ActionMode.Callback2)((android.view.ActionMode.Callback2)delegate).onGetContentRect(mode,view,rect);
+                else super.onGetContentRect(mode,view,rect);
+            }
+        }
     }
     private void sendInsets() {
         if (web == null) return;
@@ -135,9 +173,11 @@ public final class MainActivity extends Activity {
             english = "en".equals(language);
             getSharedPreferences("reader_language", MODE_PRIVATE).edit().putString("language", language).apply();
         }
+        @JavascriptInterface public boolean updatesEnabled() { return !BuildConfig.PLAY_DISTRIBUTION; }
         @JavascriptInterface public String getUpdateState() { return UpdateChecker.state(MainActivity.this).toString(); }
         @JavascriptInterface public void checkForUpdates() { runOnUiThread(() -> checkUpdates(true)); }
         @JavascriptInterface public void openUpdate() {
+            if (BuildConfig.PLAY_DISTRIBUTION) return;
             runOnUiThread(() -> {
                 String url = UpdateChecker.state(MainActivity.this).optString("url");
                 if (!UpdateChecker.validDownload(url)) return;
@@ -187,7 +227,7 @@ public final class MainActivity extends Activity {
         if (web != null && !isDestroyed()) web.evaluateJavascript("window.onUpdateState && window.onUpdateState(" + UpdateChecker.state(this).toString() + ")", null);
     }
     private void checkUpdates(boolean manual) {
-        if (updateRunning) return;
+        if (BuildConfig.PLAY_DISTRIBUTION || updateRunning) return;
         updateRunning = true;
         new Thread(() -> {
             UpdateChecker.check(getApplicationContext(), manual);

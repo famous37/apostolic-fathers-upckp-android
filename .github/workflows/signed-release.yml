@@ -53,7 +53,7 @@ jobs:
             echo "::error::GitHub keystore certificate $store_cert differs from the original expected certificate $pinned. Restore the original keystore secret; do not regenerate the key."
             exit 1
           fi
-          gradle --no-daemon :app:assembleRelease :app:bundleRelease
+          gradle --no-daemon :app:assembleRelease
           apk=$(find app/build/outputs/apk/release -type f -name '*.apk' -print -quit)
           test -n "$apk"
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
@@ -74,6 +74,7 @@ jobs:
           PY
           )
           [[ "$actual" == "$pinned" ]] || { echo "::error::APK certificate $actual differs from expected $pinned"; exit 1; }
+          gradle --no-daemon -PplayDistribution=true :app:bundleRelease :app:lintRelease
           aab=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f -print -quit)
           test -s "$aab"
           jarsigner -J-Duser.language=en -verify "$aab" > "$RUNNER_TEMP/apostolic-aab-verify.txt"
@@ -125,4 +126,4 @@ jobs:
           cp signed-release/Apostolic-Fathers-signed.apk "Apostolic-Fathers-$version-signed.apk"
           cp signed-release/Apostolic-Fathers-signed.aab "Apostolic-Fathers-$version-signed.aab"
           sha256sum "Apostolic-Fathers-$version-signed.apk" "Apostolic-Fathers-$version-signed.aab" > SHA256SUMS.txt
-          gh release create "$tag" "Apostolic-Fathers-$version-signed.apk" "Apostolic-Fathers-$version-signed.aab" SHA256SUMS.txt signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --prerelease --title "Апостольські мужі · $version (постійний підпис)" --notes 'Постійний підпис APK та AAB перевірено. Щоденна перевірка оновлень GitHub і ручне завантаження підписаного APK, історичні датування, уніфікований перемикач UA/EN. Позиція читання і закладки зберігаються. Перехід зі старого debug APK може вимагати одноразового перевстановлення. Перевірка на фізичних пристроях ще необхідна.'
+          gh release create "$tag" "Apostolic-Fathers-$version-signed.apk" "Apostolic-Fathers-$version-signed.aab" SHA256SUMS.txt signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --title "Апостольські мужі · $version (постійний підпис)" --notes 'Постійний підпис APK та AAB перевірено. Копіювання та поширення цитат з атрибуцією, українська й англійська бібліотеки. APK для GitHub зберігає щоденну перевірку оновлень; AAB для Google Play не має зовнішнього оновлювача та мережевих дозволів. Позиція читання і закладки зберігаються. Перевірка системного меню виділення на фізичному Android і право поширення українського перекладу залишаються необхідними.'
