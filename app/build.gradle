@@ -9,5 +9,18 @@ android {
         versionCode 20003
         versionName '2.0.0-beta.4'
     }
+    def signingPath = System.getenv('ANDROID_KEYSTORE_PATH')
+    if (signingPath) {
+        signingConfigs {
+            release {
+                storeFile file(signingPath)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                storeType System.getenv('ANDROID_KEYSTORE_TYPE') ?: 'JKS'
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
