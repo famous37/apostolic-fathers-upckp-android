@@ -85,7 +85,7 @@ public final class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new ThemeBridge(), "FathersAndroid");
         web.loadUrl("file:///android_asset/index.html");
-        // Update scheduling enabled after standalone repository setup.
+        if (!BuildConfig.PLAY_DISTRIBUTION) UpdateChecker.schedule(this);
     }
     private final class ReaderWebView extends WebView {
         ReaderWebView(Context context) { super(context); }
@@ -173,7 +173,7 @@ public final class MainActivity extends Activity {
             english = "en".equals(language);
             getSharedPreferences("reader_language", MODE_PRIVATE).edit().putString("language", language).apply();
         }
-        @JavascriptInterface public boolean updatesEnabled() { return false; }
+        @JavascriptInterface public boolean updatesEnabled() { return !BuildConfig.PLAY_DISTRIBUTION; }
         @JavascriptInterface public String getUpdateState() { return UpdateChecker.state(MainActivity.this).toString(); }
         @JavascriptInterface public void checkForUpdates() { runOnUiThread(() -> checkUpdates(true)); }
         @JavascriptInterface public void openPrivacyPolicy() {
@@ -254,7 +254,7 @@ public final class MainActivity extends Activity {
             });
         }, "release-check").start();
     }
-    @Override protected void onResume() { super.onResume(); }
+    @Override protected void onResume() { super.onResume(); checkUpdates(false); }
     @Override protected void onPause() { web.evaluateJavascript("window.saveReading && window.saveReading()", null); super.onPause(); }
     @Override protected void onDestroy() { if(web!=null) { web.removeJavascriptInterface("FathersAndroid"); web.destroy(); web=null; } super.onDestroy(); }
 }

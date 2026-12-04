@@ -1,12 +1,16 @@
-name: Apologists Android build
+name: Apologists signed Android release
 on:
   push:
     branches: [apologists-template]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: apologists-signed-build
+  cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/apologists-template'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,21 +21,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Prepare SHA-256 verified Ukrainian corpus
-        run: |
-          python3 -m pip install beautifulsoup4
-          python3 tools/import_ukrainian.py --reproduce
-          python3 tools/verify_library.py
-      - name: Persist verified offline texts in development branch
-        if: github.ref == 'refs/heads/apologists-template'
-        run: |
-          if ! git diff --quiet -- app/src/main/assets/data.js; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add app/src/main/assets/data.js
-            git commit -m "Embed SHA-256 verified Ukrainian texts from authorized archive"
-            git push origin HEAD:refs/heads/apologists-template
-          fi
+      - run: python3 tools/verify_library.py
       - run: node --check app/src/main/assets/app.js
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -44,12 +34,101 @@ jobs:
           set -euo pipefail
           test -f "$ANDROID_HOME/platforms/android-36/android.jar"
           test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner"
-      - run: gradle :app:assembleDebug --no-daemon
-      - run: gradle :app:bundleRelease -PplayDistribution=true --no-daemon
+      - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest
+      - name: Sign and verify
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            [[ -n "${!name}" ]] || { echo "::error::Missing $name"; exit 1; }
+          done
+          umask 077
+          export ANDROID_KEYSTORE_PATH="$(mktemp "$RUNNER_TEMP/apologists-key.XXXXXX")"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          unset ANDROID_KEYSTORE_BASE64
+          pinned=1d051a46bd06fa09612471299cee6191513ad948f0e37019f462a11b5096e4fd
+          store_cert=$(keytool -exportcert -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" | sha256sum | awk '{print $1}')
+          if [[ "$store_cert" != "$pinned" ]]; then
+            echo "::error::GitHub keystore certificate $store_cert differs from the original expected certificate $pinned. Restore the original keystore secret; do not regenerate the key."
+            exit 1
+          fi
+          gradle --no-daemon :app:assembleRelease
+          apk=$(find app/build/outputs/apk/release -type f -name '*.apk' -print -quit)
+          test -n "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='ua.famous37.apologists'"
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$signer" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/apologists-cert.txt"
+          actual=$(python3 - "$RUNNER_TEMP/apologists-cert.txt" <<'PY'
+          import re, sys
+          from pathlib import Path
+          text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          digests = set()
+          for line in text.splitlines():
+              if not re.search(r"certificate\s+sha[\s-]*256", line, re.I):
+                  continue
+              for match in re.finditer(r"(?<![0-9a-f])(?:[0-9a-f]{2}:){31}[0-9a-f]{2}(?![0-9a-f])|(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", line, re.I):
+                  digests.add(match.group().replace(":", "").lower())
+          if len(digests) != 1:
+              sys.exit("Expected exactly one distinct APK certificate SHA-256 digest; got " + str(len(digests)))
+          print(next(iter(digests)))
+          PY
+          )
+          [[ "$actual" == "$pinned" ]] || { echo "::error::APK certificate $actual differs from expected $pinned"; exit 1; }
+          gradle --no-daemon -PplayDistribution=true :app:bundleRelease :app:lintRelease
+          aab=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f -print -quit)
+          test -s "$aab"
+          jarsigner -J-Duser.language=en -verify "$aab" > "$RUNNER_TEMP/apologists-aab-verify.txt"
+          grep -Fq 'jar verified.' "$RUNNER_TEMP/apologists-aab-verify.txt"
+          bundle_cert=$(keytool -printcert -rfc -jarfile "$aab" | openssl x509 -outform DER | sha256sum | awk '{print $1}')
+          [[ "$bundle_cert" == "$pinned" ]] || { echo 'AAB certificate mismatch'; exit 1; }
+          mkdir -p signed-release
+          cp "$apk" signed-release/Apologists-signed.apk
+          cp "$aab" signed-release/Apologists-signed.aab
+          printf '%s\n' "$actual" > signed-release/certificate-sha256.txt
+          (cd signed-release && sha256sum *.apk *.aab > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: Apologists-debug-APK-and-unsigned-AAB
-          path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/bundle/release/*.aab
+          name: verified-signed-release
+          path: signed-release/
           if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/apologists-template'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: apologists-signed-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-signed-release
+          path: signed-release
+      - name: Publish only verified signed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd signed-release && sha256sum -c SHA256SUMS.txt)
+          grep -Fxq '1d051a46bd06fa09612471299cee6191513ad948f0e37019f462a11b5096e4fd' signed-release/certificate-sha256.txt
+          version=$(sed -n "s/^[[:space:]]*versionName '\([^']*\)'[[:space:]]*$/\1/p" app/build.gradle)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]
+          tag="apologists-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Existing release preserved.'
+            exit 0
+          fi
+          cp signed-release/Apologists-signed.apk "Apologists-$version-signed.apk"
+          cp signed-release/Apologists-signed.aab "Apologists-$version-signed.aab"
+          sha256sum "Apologists-$version-signed.apk" "Apologists-$version-signed.aab" > SHA256SUMS.txt
+          gh release create "$tag" "Apologists-$version-signed.apk" "Apologists-$version-signed.aab" SHA256SUMS.txt signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --prerelease --latest=false --title "Апологети · $version (постійний підпис)" --notes 'Постійний підпис APK та AAB перевірено. Повні українські тексти з наданого архіву й англомовна офлайн-бібліотека. APK для GitHub зберігає щоденну перевірку оновлень; AAB для Google Play не має зовнішнього оновлювача та мережевих дозволів. Позиція читання і закладки зберігаються.'
