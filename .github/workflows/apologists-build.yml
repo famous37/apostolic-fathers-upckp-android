@@ -16,17 +16,20 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: '8.11.1'
       - run: python3 tools/verify_library.py
       - run: node --check app/src/main/assets/app.js
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Install Android SDK 36
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: 'false'
+      - name: Verify Android SDK 36
         shell: bash
         run: |
           set -euo pipefail
-          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0'
           test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner"
       - run: gradle :app:assembleDebug --no-daemon
       - run: gradle :app:bundleRelease -PplayDistribution=true --no-daemon
       - uses: actions/upload-artifact@v4
