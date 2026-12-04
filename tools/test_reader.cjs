@@ -1,0 +1,28 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+const root=path.resolve(__dirname,'..'),dir=path.join(root,'store-assets','screenshots'),url=pathToFileURL(path.join(root,'app/src/main/assets/index.html')).href;
+(async()=>{const browser=await chromium.launch({headless:true});try{
+for(const [kind,width,height,scale] of [['phone',360,640,3],['tablet',640,1024,2]]){
+ for(const lang of ['uk','en']){
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:true,hasTouch:true,colorScheme:'light',locale:lang==='uk'?'uk-UA':'en-US',offline:true});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(l=>localStorage.setItem('apologists-language',l),lang);
+  await page.goto(url);await page.locator('#main h1').waitFor();await page.evaluate(()=>window.updateSafeInsets(24,24));
+  const shot=async(name)=>{await page.waitForTimeout(450);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);const d=path.join(dir,lang,kind);fs.mkdirSync(d,{recursive:true});await page.screenshot({path:path.join(d,name+'.png'),animations:'disabled'});};
+  assert.equal(await page.evaluate(()=>leaves.length),lang==='uk'?17:16);
+  assert.equal(await page.evaluate(()=>leaves.every(b=>b.text.length>500&&!b.url)),true);
+  await shot('01-library');
+  await page.locator('#main .item').first().click();await page.locator('#main .item').first().click();await page.locator('article.reading .para').first().waitFor();await shot('02-reading');
+  const para=page.locator('article.reading .para').first();await para.click();await page.locator('#addmark').click();assert.equal(await page.evaluate(()=>state.marks.length),1);
+  await page.locator('#nav [data-view="bookmarks"]').click();assert.equal(await page.locator('.bookmark-row').count(),1);await shot('03-bookmarks');
+  await page.locator('#nav [data-view="search"]').click();await page.locator('input[type="search"]').fill(lang==='uk'?'Бог':'God');await page.locator('.result').first().waitFor();await shot('04-search');await page.locator('.result').first().click();await page.locator('article.reading .para').first().waitFor();
+  await page.locator('#focusReader').click();assert.equal(await page.evaluate(()=>focusMode),true);await page.locator('#exitFocus').click();assert.equal(await page.evaluate(()=>focusMode),false);
+  await page.locator('#topSettings').click();await page.locator('select').first().selectOption('dark');await shot('05-dark-theme');
+  await page.locator('#topAbout').click();await page.locator('.privacy-panel').waitFor();assert.equal(await page.locator('.update-panel').count(),0);
+  await page.locator('#language').click();assert.equal(await page.evaluate(()=>language),lang==='uk'?'en':'uk');
+  await page.reload();assert.equal(await page.evaluate(()=>language),lang);
+  assert.deepEqual(errors,[]);await context.close();console.log(kind,lang,'offline reader validated');
+ }
+}
+const ctx=await browser.newContext({viewport:{width:360,height:640}});await ctx.addInitScript(()=>{window.FathersAndroid={updatesEnabled:()=>true,getUpdateState:()=>JSON.stringify({status:'available',version:'1.0.1',url:'https://example.invalid/update',checkedAt:Date.now()}),checkForUpdates:()=>{window.manualChecked=true},openUpdate:()=>{window.downloadClicked=true}};});const p=await ctx.newPage();await p.goto(url);await p.locator('#topAbout').click();await p.locator('#download-update').waitFor();await p.locator('#download-update').click();assert.equal(await p.evaluate(()=>window.downloadClicked),true);await p.locator('#check-update').click();assert.equal(await p.evaluate(()=>window.manualChecked),true);await ctx.close();
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,15 @@
+Title: Apologists
+Short description: Read early Christian apologists in Ukrainian and English, offline.
+
+Full description:
+Apologists is a library of early Christian writings defending and explaining the Christian faith in the first centuries.
+
+The Ukrainian collection includes 15 works and volumes and two supplementary articles from the Kyiv Patriarchate's 2010 edition. The English collection contains 16 reading units from historical translations.
+
+• Offline reading.
+• Ukrainian and English texts and interface.
+• Full-text search, bookmarks and saved reading position.
+• Copy and share passages with author attribution.
+• Light, dark and sepia themes, adjustable typography and full-screen reading.
+
+No advertising or registration. Developed by Vasyl Shlemko.

@@ -179,7 +179,7 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void openPrivacyPolicy() {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://famous37.github.io/kalendar-upckp-android/privacy-apostolic-fathers.html"))); }
+                try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://famous37.github.io/kalendar-upckp-android/privacy-apologety.html"))); }
                 catch (android.content.ActivityNotFoundException ignored) { Toast.makeText(MainActivity.this, english ? "No browser available" : "Немає браузера", Toast.LENGTH_SHORT).show(); }
             });
         }
