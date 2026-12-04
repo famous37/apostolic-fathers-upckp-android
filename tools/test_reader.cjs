@@ -6,7 +6,7 @@ for(const [kind,width,height,scale] of [['phone',360,640,3],['tablet',640,1024,2
  for(const lang of ['uk','en']){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:true,hasTouch:true,colorScheme:'light',locale:lang==='uk'?'uk-UA':'en-US',offline:true});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(l=>localStorage.setItem('apologists-language',l),lang);
+  await page.addInitScript(l=>{if(!localStorage.getItem('apologists-language'))localStorage.setItem('apologists-language',l)},lang);
   await page.goto(url);await page.locator('#main h1').waitFor();await page.evaluate(()=>window.updateSafeInsets(24,24));
   const shot=async(name)=>{await page.waitForTimeout(450);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);const d=path.join(dir,lang,kind);fs.mkdirSync(d,{recursive:true});await page.screenshot({path:path.join(d,name+'.png'),animations:'disabled'});};
   assert.equal(await page.evaluate(()=>leaves.length),lang==='uk'?17:16);
@@ -20,7 +20,7 @@ for(const [kind,width,height,scale] of [['phone',360,640,3],['tablet',640,1024,2
   await page.locator('#topSettings').click();await page.locator('select').first().selectOption('dark');await shot('05-dark-theme');
   await page.locator('#topAbout').click();await page.locator('.privacy-panel').waitFor();assert.equal(await page.locator('.update-panel').count(),0);
   await page.locator('#language').click();assert.equal(await page.evaluate(()=>language),lang==='uk'?'en':'uk');
-  await page.reload();assert.equal(await page.evaluate(()=>language),lang);
+  await page.reload();assert.equal(await page.evaluate(()=>language),lang==='uk'?'en':'uk');
   assert.deepEqual(errors,[]);await context.close();console.log(kind,lang,'offline reader validated');
  }
 }
