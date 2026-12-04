@@ -1,3 +1,0 @@
-## English edition
-
-The Apostolic Fathers, J. B. Lightfoot (1828–1889), edited and completed by J. R. Harmer (1891). Digital source: https://www.ccel.org/ccel/l/lightfoot/fathers/cache/fathers.txt (marked Public Domain by CCEL; print basis Baker Book House, 1956). The import preserves the English source wording, including source notes; it only changes line wrapping. It contains all 14 primary works of the Ukrainian edition, not the modern Ukrainian editors’ introductions and notes. The English corpus is generated at build time and packaged locally for offline reading. Run `python3 tools/import_english.py` before local builds; use `--source` for a local source copy. Ukrainian reading positions and bookmarks are retained separately from English ones.

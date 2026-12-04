@@ -9,9 +9,9 @@ android {
         applicationId 'ua.famous37.apologists'
         minSdk 24
         targetSdk 36
-        versionCode 20016
+        versionCode 10001
         buildConfigField 'boolean', 'PLAY_DISTRIBUTION', playDistribution.toString()
-        versionName '2.0.1'
+        versionName '1.0.0-beta.1'
     }
     def signingPath = System.getenv('ANDROID_KEYSTORE_PATH')
     if (signingPath) {

@@ -85,7 +85,7 @@ public final class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new ThemeBridge(), "FathersAndroid");
         web.loadUrl("file:///android_asset/index.html");
-        if (!BuildConfig.PLAY_DISTRIBUTION) UpdateChecker.schedule(this);
+        // Update scheduling enabled after standalone repository setup.
     }
     private final class ReaderWebView extends WebView {
         ReaderWebView(Context context) { super(context); }
@@ -173,9 +173,15 @@ public final class MainActivity extends Activity {
             english = "en".equals(language);
             getSharedPreferences("reader_language", MODE_PRIVATE).edit().putString("language", language).apply();
         }
-        @JavascriptInterface public boolean updatesEnabled() { return !BuildConfig.PLAY_DISTRIBUTION; }
+        @JavascriptInterface public boolean updatesEnabled() { return false; }
         @JavascriptInterface public String getUpdateState() { return UpdateChecker.state(MainActivity.this).toString(); }
         @JavascriptInterface public void checkForUpdates() { runOnUiThread(() -> checkUpdates(true)); }
+        @JavascriptInterface public void openSource(String url) {
+            if (url == null || !url.startsWith("https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/")) return;
+            android.net.Uri uri = android.net.Uri.parse(url);
+            if (!"https".equals(uri.getScheme()) || !"parafia.org.ua".equals(uri.getHost())) return;
+            runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (Exception ignored) {} });
+        }
         @JavascriptInterface public void openPrivacyPolicy() {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
@@ -254,7 +260,7 @@ public final class MainActivity extends Activity {
             });
         }, "release-check").start();
     }
-    @Override protected void onResume() { super.onResume(); checkUpdates(false); }
+    @Override protected void onResume() { super.onResume(); }
     @Override protected void onPause() { web.evaluateJavascript("window.saveReading && window.saveReading()", null); super.onPause(); }
     @Override protected void onDestroy() { if(web!=null) { web.removeJavascriptInterface("FathersAndroid"); web.destroy(); web=null; } super.onDestroy(); }
 }
