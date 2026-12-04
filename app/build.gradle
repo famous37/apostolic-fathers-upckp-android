@@ -6,7 +6,7 @@ android {
     namespace 'ua.famous37.apostolicfathers'
     compileSdk 36
     defaultConfig {
-        applicationId 'ua.famous37.apostolicfathers'
+        applicationId 'ua.famous37.apologists'
         minSdk 24
         targetSdk 36
         versionCode 20016

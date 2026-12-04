@@ -198,7 +198,7 @@ public final class MainActivity extends Activity {
                 if (isFinishing() || isDestroyed()) return;
                 ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 if (clipboard == null) return;
-                clipboard.setPrimaryClip(ClipData.newPlainText(english ? "Apostolic Fathers" : "Апостольські мужі", text));
+                clipboard.setPrimaryClip(ClipData.newPlainText(english ? "Apologists" : "Апологети", text));
                 if (Build.VERSION.SDK_INT < 33) Toast.makeText(MainActivity.this, english ? "Copied" : "Скопійовано", Toast.LENGTH_SHORT).show();
             });
         }

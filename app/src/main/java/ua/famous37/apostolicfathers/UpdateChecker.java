@@ -18,10 +18,10 @@ import java.util.regex.Matcher;
 
 final class UpdateChecker {
     static final long DAY = 24L * 60 * 60 * 1000;
-    static final String API = "https://api.github.com/repos/famous37/apostolic-fathers-upckp-android/releases?per_page=30";
-    static final String PREFIX = "https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/";
+    static final String API = "https://api.github.com/repos/famous37/apologists-upckp-android/releases?per_page=30";
+    static final String PREFIX = "https://github.com/famous37/apologists-upckp-android/releases/download/";
     static final Pattern VERSION = Pattern.compile("^v?(\\d{1,5})\\.(\\d{1,5})\\.(\\d{1,5})(?:-(alpha|beta|rc)\\.(\\d{1,5}))?$");
-    static final Pattern DOWNLOAD = Pattern.compile("^https://github\\.com/famous37/apostolic-fathers-upckp-android/releases/download/v([0-9]+\\.[0-9]+\\.[0-9]+(?:-(?:alpha|beta|rc)\\.[0-9]+)?)/Apostolic-Fathers-\\1-signed\\.apk$");
+    static final Pattern DOWNLOAD = Pattern.compile("^https://github\\.com/famous37/apologists-upckp-android/releases/download/v([0-9]+\\.[0-9]+\\.[0-9]+(?:-(?:alpha|beta|rc)\\.[0-9]+)?)/Apologists-\\1-signed\\.apk$");
     static boolean validDownload(String url) { return url != null && DOWNLOAD.matcher(url).matches(); }
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("release_check", Context.MODE_PRIVATE); }
     static String installed(Context c) {
@@ -65,7 +65,7 @@ final class UpdateChecker {
             conn=(HttpsURLConnection)new URL(API).openConnection();
             conn.setConnectTimeout(10000);conn.setReadTimeout(15000);conn.setInstanceFollowRedirects(false);
             conn.setRequestProperty("Accept","application/vnd.github+json");
-            conn.setRequestProperty("User-Agent","Apostolic-Fathers-Android");
+            conn.setRequestProperty("User-Agent","Apologists-Android");
             if(conn.getResponseCode()!=200)throw new IllegalStateException("Release API unavailable");
             ByteArrayOutputStream data=new ByteArrayOutputStream();
             try(InputStream in=conn.getInputStream()){
@@ -79,7 +79,7 @@ final class UpdateChecker {
                 if(release.optBoolean("draft"))continue;
                 String candidate=release.optString("tag_name");
                 long rank=version(candidate);if(rank<=best||!candidate.startsWith("v"))continue;
-                String name=candidate.substring(1),expected=PREFIX+candidate+"/Apostolic-Fathers-"+name+"-signed.apk";
+                String name=candidate.substring(1),expected=PREFIX+candidate+"/Apologists-"+name+"-signed.apk";
                 JSONArray assets=release.optJSONArray("assets");if(assets==null)continue;
                 for(int k=0;k<assets.length();k++){
                     JSONObject asset=assets.getJSONObject(k);
