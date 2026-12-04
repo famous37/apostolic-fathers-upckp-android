@@ -18,10 +18,10 @@ import java.util.regex.Matcher;
 
 final class UpdateChecker {
     static final long DAY = 24L * 60 * 60 * 1000;
-    static final String API = "https://api.github.com/repos/famous37/apostolic-fathers-upckp-android/releases?per_page=100";
-    static final String PREFIX = "https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/";
+    static final String API = "https://api.github.com/repos/famous37/apologists-upckp-android/releases?per_page=100";
+    static final String PREFIX = "https://github.com/famous37/apologists-upckp-android/releases/download/";
     static final Pattern VERSION = Pattern.compile("^v?(\\d{1,5})\\.(\\d{1,5})\\.(\\d{1,5})(?:-(alpha|beta|rc)\\.(\\d{1,5}))?$");
-    static final Pattern DOWNLOAD = Pattern.compile("^https://github\\.com/famous37/apostolic-fathers-upckp-android/releases/download/apologists-v([0-9]+\\.[0-9]+\\.[0-9]+(?:-(?:alpha|beta|rc)\\.[0-9]+)?)/Apologists-\\1-signed\\.apk$");
+    static final Pattern DOWNLOAD = Pattern.compile("^https://github\\.com/famous37/apologists-upckp-android/releases/download/apologists-v([0-9]+\\.[0-9]+\\.[0-9]+(?:-(?:alpha|beta|rc)\\.[0-9]+)?)/Apologists-\\1-signed\\.apk$");
     static boolean validDownload(String url) { return url != null && DOWNLOAD.matcher(url).matches(); }
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("release_check", Context.MODE_PRIVATE); }
     static String installed(Context c) {
