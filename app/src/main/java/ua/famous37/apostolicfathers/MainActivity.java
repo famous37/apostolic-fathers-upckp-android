@@ -176,12 +176,6 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public boolean updatesEnabled() { return false; }
         @JavascriptInterface public String getUpdateState() { return UpdateChecker.state(MainActivity.this).toString(); }
         @JavascriptInterface public void checkForUpdates() { runOnUiThread(() -> checkUpdates(true)); }
-        @JavascriptInterface public void openSource(String url) {
-            if (url == null || !url.startsWith("https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/")) return;
-            android.net.Uri uri = android.net.Uri.parse(url);
-            if (!"https".equals(uri.getScheme()) || !"parafia.org.ua".equals(uri.getHost())) return;
-            runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (Exception ignored) {} });
-        }
         @JavascriptInterface public void openPrivacyPolicy() {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;

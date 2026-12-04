@@ -1,0 +1,234 @@
+{
+  "groups": [
+    [
+      100,
+      "Аристид Афінський"
+    ],
+    [
+      200,
+      "Святий Іустин Філософ"
+    ],
+    [
+      300,
+      "Невідомий автор"
+    ],
+    [
+      400,
+      "Татіан Асирієць"
+    ],
+    [
+      900,
+      "Святий Мелітон Сардійський"
+    ],
+    [
+      500,
+      "Афінагор Афінянин"
+    ],
+    [
+      600,
+      "Святий Феофіл Антіохійський"
+    ],
+    [
+      1000,
+      "Єрмій Філософ"
+    ],
+    [
+      700,
+      "Минуцій Фелікс"
+    ],
+    [
+      1100,
+      "Додаткові матеріали"
+    ]
+  ],
+  "items": [
+    {
+      "number": 1,
+      "id": 1101,
+      "parent": 1100,
+      "title": "Вступ. Апологети — захисники християнства",
+      "start": 2,
+      "author": "Олександр Мирончук",
+      "translator": null,
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/vstup-apolohety-zahysnyky-hrystyyanstva/",
+      "sha256": "11cd6b4109ec5d5323af603710a379893dd938cf27eadd8a4db1be5ed66e07aa"
+    },
+    {
+      "number": 2,
+      "id": 101,
+      "parent": 100,
+      "title": "Апологія",
+      "start": 10,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/muchenyk-arystyd-filosof-apolohiya-yaku-afinskyj-filosof-arystyd-mav-pered-imperatorom-adrianom-pro-shanuvannya-vsemohutnoho-boha/",
+      "sha256": "b55ad6a49bb3bdc5879119238ab76a6b66b30efc5beec7c91991f80ae1571c83"
+    },
+    {
+      "number": 3,
+      "id": 1102,
+      "parent": 1100,
+      "title": "Святий Іустин Філософ. Життя та діяльність",
+      "start": 2,
+      "author": "Редакція українського видання",
+      "translator": null,
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-iustyn-filosof-zhyttya-ta-diyalnist/",
+      "sha256": "b82d602a5837667b40398ef1c783bf1f615579a0ae0f8da277d434c84844254f"
+    },
+    {
+      "number": 4,
+      "id": 201,
+      "parent": 200,
+      "title": "Апологія I",
+      "start": 2,
+      "author": null,
+      "translator": "протоієрей Костянтин Лозінський",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/iustyn-filosof-apolohiya-i-podana-na-koryst-hrystyyan-antoninu-blahochestyvomu/",
+      "sha256": "e033c71d597d92027580aa56b1709f0968c7d14e4632629f40ee3db6d63a6bd9"
+    },
+    {
+      "number": 5,
+      "id": 202,
+      "parent": 200,
+      "title": "Апологія II",
+      "start": 2,
+      "author": null,
+      "translator": "протоієрей Костянтин Лозінський",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-iustyn-filosof-apolohiya-ii-podana-na-koryst-hrystyyan-rymskomu-senatu/",
+      "sha256": "e3dbf9469f46b17c3de108e626ce74b5f7f08961cdf8f889dc0237c241cc96a5"
+    },
+    {
+      "number": 6,
+      "id": 203,
+      "parent": 200,
+      "title": "Розмова з Трифоном юдеєм",
+      "start": 2,
+      "author": null,
+      "translator": "протоієрей Костянтин Лозінський",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-iustyn-filosof-rozmova-z-tryfonom-yudejem/",
+      "sha256": "bde83dda89b0f7a032274ddcc45de216b7e4d38159012a35b67207eff69fa257"
+    },
+    {
+      "number": 7,
+      "id": 301,
+      "parent": 300,
+      "title": "Послання до Діогнета",
+      "start": 2,
+      "author": null,
+      "translator": "протоієрей Костянтин Лозінський",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-iustyn-filosof-poslannya-do-diohneta/",
+      "sha256": "c8a9098f984dd6e936839a7f4ab9fd488003bc4769b55dfc7e4c52cd7ac3a31f"
+    },
+    {
+      "number": 8,
+      "id": 401,
+      "parent": 400,
+      "title": "Слово проти еллінів",
+      "start": 12,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/tatian-asyrijets-slovo-proty-elliniv/",
+      "sha256": "b228aea416f541a7bca74dcdfa22080fa2ea9a93f42629b9b4e73b0a4adebcfa"
+    },
+    {
+      "number": 9,
+      "id": 901,
+      "parent": 900,
+      "title": "Про душу та тіло і страсті Господні",
+      "start": 9,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-meliton-jepyskop-sardijskyj-pro-dushu-ta-tilo-i-strasti-hospodni/",
+      "sha256": "a1a9f64cd4610cc9599b6867e521e3ad30332e22801773e41b768eae63f4f470"
+    },
+    {
+      "number": 10,
+      "id": 902,
+      "parent": 900,
+      "title": "Слово про Пасху",
+      "start": 0,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-meliton-jepyskop-sardijskyj-slovo-pro-pashu/",
+      "sha256": "927c2f2a26b2569490f22332990ab170c47809930706b3a0363501fe35a10e0b"
+    },
+    {
+      "number": 11,
+      "id": 501,
+      "parent": 500,
+      "title": "Прохання за християн",
+      "start": 11,
+      "author": null,
+      "translator": "Костянтин Москалюк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/afinahor-afinyanyn-prohannya-za-hrystyyan/",
+      "sha256": "5df65eba2e8c2eafcc9f03c76a6a9d427e84315b159c2cfc2fff22fe9b0282d9"
+    },
+    {
+      "number": 12,
+      "id": 502,
+      "parent": 500,
+      "title": "Про воскресіння мертвих",
+      "start": 2,
+      "author": null,
+      "translator": "Костянтин Москалюк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/afinahor-afinyanyn-pro-voskresinnya-mertvyh/",
+      "sha256": "65b583528b9cff04c934dfe676c7e0a97841a2b695f7489e7dfed6ac72573306"
+    },
+    {
+      "number": 13,
+      "id": 601,
+      "parent": 600,
+      "title": "Послання до Автолика — Книга I",
+      "start": 20,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-feofil-antiohijskyj-poslannya-do-avtolyka-knyha-i/",
+      "sha256": "6467b9224ba296689d93922a69c297cb315e12e5825cf85cac2ad3fbe37c3719"
+    },
+    {
+      "number": 14,
+      "id": 602,
+      "parent": 600,
+      "title": "Послання до Автолика — Книга II",
+      "start": 2,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-feofil-antiohijskyj-poslannya-do-avtolyka-knyha-ii/",
+      "sha256": "e7641b1c226f11ddaa5039b637493ea828c19547afd7b3ede6579a9043958111"
+    },
+    {
+      "number": 15,
+      "id": 603,
+      "parent": 600,
+      "title": "Послання до Автолика — Книга III",
+      "start": 2,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/svyatyj-feofil-antiohijskyj-poslannya-do-avtolyka-knyha-iii/",
+      "sha256": "b5b9892456330dccaca0ead506f38f791b3074964f1538e3bfc02ca3fdf0564f"
+    },
+    {
+      "number": 16,
+      "id": 1001,
+      "parent": 1000,
+      "title": "Осміяння язичницьких філософів",
+      "start": 5,
+      "author": null,
+      "translator": "Андрій Хромяк",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/ermij-filosof-osmiyannya-yazychnytskyh-filosofiv/",
+      "sha256": "c3de0e4719cf346f758f064bf2bc31569f86e6f18d44620c076835230f5e3ace"
+    },
+    {
+      "number": 17,
+      "id": 701,
+      "parent": 700,
+      "title": "Октавій",
+      "start": 19,
+      "author": null,
+      "translator": "протоієрей Костянтин Лозінський",
+      "url": "https://parafia.org.ua/biblioteka/svyatoottsivski-tvory/apolohety/mynutsij-feliks-oktavij/",
+      "sha256": "138b36980a41a9c8b701839ff7743bdf45112d9388a08b9466f2c3cc51130ce6"
+    }
+  ],
+  "expected_data_sha256": "690432e65eef5a973b429d9916d9dc950645ec0a9382135525dc9a9a10acf175"
+}
