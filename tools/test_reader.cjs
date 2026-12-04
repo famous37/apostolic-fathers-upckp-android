@@ -1,10 +1,13 @@
 const { chromium }=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
-const root=path.resolve(__dirname,'..'),dir=path.join(root,'store-assets','screenshots'),url=pathToFileURL(path.join(root,'app/src/main/assets/index.html')).href;
+const root=path.resolve(__dirname,'..'),dir=path.join(root,'store-assets','screenshots'),url='https://reader.test/index.html';
+const assetRoot=path.join(root,'app/src/main/assets');
+async function localReader(context){await context.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!=='https://reader.test')return r.abort();const file=path.join(assetRoot,path.basename(u.pathname));if(!fs.existsSync(file))return r.fulfill({status:404,body:''});const ext=path.extname(file);return r.fulfill({status:200,contentType:({'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'})[ext]||'application/octet-stream',body:fs.readFileSync(file)});});}
 (async()=>{const browser=await chromium.launch({headless:true});try{
 for(const [kind,width,height,scale] of [['phone',360,640,3],['tablet',640,1024,2]]){
  for(const lang of ['uk','en']){
-  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:true,hasTouch:true,colorScheme:'light',locale:lang==='uk'?'uk-UA':'en-US',offline:true});
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:true,hasTouch:true,colorScheme:'light',locale:lang==='uk'?'uk-UA':'en-US'});
+  await localReader(context);
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(l=>{if(!localStorage.getItem('apologists-language'))localStorage.setItem('apologists-language',l)},lang);
   await page.goto(url);await page.locator('#main h1').waitFor();await page.evaluate(()=>window.updateSafeInsets(24,24));
@@ -24,5 +27,5 @@ for(const [kind,width,height,scale] of [['phone',360,640,3],['tablet',640,1024,2
   assert.deepEqual(errors,[]);await context.close();console.log(kind,lang,'offline reader validated');
  }
 }
-const ctx=await browser.newContext({viewport:{width:360,height:640}});await ctx.addInitScript(()=>{window.FathersAndroid={updatesEnabled:()=>true,getUpdateState:()=>JSON.stringify({status:'available',version:'1.0.1',url:'https://example.invalid/update',checkedAt:Date.now()}),checkForUpdates:()=>{window.manualChecked=true},openUpdate:()=>{window.downloadClicked=true}};});const p=await ctx.newPage();await p.goto(url);await p.locator('#topAbout').click();await p.locator('#download-update').waitFor();await p.locator('#download-update').click();assert.equal(await p.evaluate(()=>window.downloadClicked),true);await p.locator('#check-update').click();assert.equal(await p.evaluate(()=>window.manualChecked),true);await ctx.close();
+const ctx=await browser.newContext({viewport:{width:360,height:640}});await localReader(ctx);await ctx.addInitScript(()=>{window.FathersAndroid={updatesEnabled:()=>true,getUpdateState:()=>JSON.stringify({status:'available',version:'1.0.2',url:'https://example.invalid/update',checkedAt:Date.now()}),checkForUpdates:()=>{window.manualChecked=true},openUpdate:()=>{window.downloadClicked=true}};});const p=await ctx.newPage();await p.goto(url);await p.locator('#topAbout').click();await p.locator('#download-update').waitFor();await p.locator('#download-update').click();assert.equal(await p.evaluate(()=>window.downloadClicked),true);await p.locator('#check-update').click();assert.equal(await p.evaluate(()=>window.manualChecked),true);await ctx.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
