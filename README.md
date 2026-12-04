@@ -1,6 +1,12 @@
 # Апостольські мужі / Apostolic Fathers
 
-Версія 2.0.1. Розробник: Василь Шлемко.
+Актуальний реліз — 2.0.1. Розробник: Василь Шлемко.
+
+[Останній реліз / Latest release](https://github.com/famous37/apostolic-fathers-upckp-android/releases/latest) · [Відгуки / Feedback](https://github.com/famous37/apostolic-fathers-upckp-android/issues)
+
+Бібліотека ранньохристиянських писань апостольських мужів українською та англійською мовами. Автономне читання, пошук, закладки, повноекранний режим, налаштування оформлення, копіювання й поширення цитат із зазначенням автора та твору.
+
+**English:** A bilingual library of early Christian writings of the Apostolic Fathers, with offline reading, search, bookmarks, fullscreen mode, reading themes, and quotation sharing with attribution. Signed APK and Google Play AAB are available in the latest release.
 
 Українські тексти: переклад викладачів та аспірантів Київської православної богословської академії під редакцією Святійшого Патріарха Філарета (атрибуція оригінального застосунку). 26 текстів. Право на поширення українського перекладу необхідно документально підтвердити. Англійський корпус: 14 творів, Lightfoot–Harmer, 1891, CCEL, public domain.
 
