@@ -1,0 +1,11 @@
+/* Browser-only responsive layout, shared reading interface. */
+html,body{height:100%;height:100dvh}
+body.web-reader{--page-top:24px;--page-bottom:30px}
+.web-reader .reading{max-width:min(760px,68ch)}
+.web-reader .top-inner{max-width:980px}
+.web-reader main>*{max-width:860px}
+.web-reader main>.reading{max-width:min(760px,68ch)}
+.web-reader .item:focus-visible,.web-reader .result:focus-visible{outline-offset:-3px}
+@media(hover:hover){.web-reader .item:hover,.web-reader .result:hover,.web-reader .chip:hover,.web-reader .icon:hover{background:var(--accent)}}
+@media(min-width:1000px){.web-reader main{padding-inline:48px}.web-reader .brand{font-size:24px}.web-reader .item{min-height:66px}}
+@media(max-width:400px){body.web-reader{--page-top:16px;--page-bottom:22px}}
