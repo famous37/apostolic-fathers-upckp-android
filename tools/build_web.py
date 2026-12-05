@@ -42,8 +42,11 @@ import cairosvg
 for size in (192,512): cairosvg.svg2png(url=str(out/'ichthys.svg'),write_to=str(out/f'icon-{size}.png'),output_width=size,output_height=size)
 files=sorted(p.name for p in out.iterdir() if p.is_file())
 h=hashlib.sha256()
-for name in files: h.update((out/name).read_bytes())
-sw=(root/'web/sw.js').read_text(encoding='utf-8').replace('__CACHE_REVISION__',h.hexdigest()[:16]).replace('__PRECACHE__',json.dumps(['./'+x for x in files]))
+for name in files:
+    h.update(name.encode()); h.update((out/name).read_bytes())
+h.update((root/'web/sw.js').read_bytes())
+checksums={'./'+name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in files}
+sw=(root/'web/sw.js').read_text(encoding='utf-8').replace('__CACHE_REVISION__',h.hexdigest()[:16]).replace('__PRECACHE__',json.dumps(['./'+x for x in files])).replace('__CHECKSUMS__',json.dumps(checksums))
 (out/'sw.js').write_text(sw,encoding='utf-8')
 (out/'.nojekyll').touch()
 assert len(files)>=12

@@ -1,5 +1,8 @@
 name: Publish Apostolic Fathers web edition
 on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'tools/build_web.py', 'tools/test_web.cjs', '.github/workflows/deploy-fathers-pages.yml']
   workflow_run:
     workflows: ['Signed Android release candidate']
     types: [completed]
@@ -14,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -58,3 +61,23 @@ jobs:
         id: deployment
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify public site matches newly tested deployment
+        run: |
+          set -euo pipefail
+          base='https://famous37.github.io/apostolic-fathers-upckp-android'
+          for attempt in {1..15}; do
+            ok=1
+            for file in index.html app.js web.js sw.js; do
+              if ! curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$base/$file?verify=$GITHUB_SHA-$attempt" -o "$RUNNER_TEMP/live-$file" || ! cmp -s "web-dist/$file" "$RUNNER_TEMP/live-$file"; then
+                ok=0
+                break
+              fi
+            done
+            if [[ "$ok" == 1 ]]; then
+              echo 'Public site matches tested deployment byte for byte.'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo '::error::Public site is not yet serving the tested assets'
+          exit 1

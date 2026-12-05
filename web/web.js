@@ -24,5 +24,19 @@ window.addEventListener('popstate',event=>{
 });
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&(focusMode||selection!==null)){e.preventDefault();appBack();}});
 if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol)){
- navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline cache unavailable',e));
+ let reloading=false,controlled=!!navigator.serviceWorker.controller;
+ const refresh=()=>{if(reloading)return;reloading=true;saveReading();persist();try{sessionStorage.setItem('fathers-reload-route',JSON.stringify(webState()))}catch(_){}location.reload();};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)refresh();else controlled=true;});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='FATHERS_UPDATED')refresh();});
+ const check=()=>navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(check).catch(e=>console.warn('Offline cache unavailable',e));
+ window.addEventListener('online',check);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+ try{
+  const saved=JSON.parse(sessionStorage.getItem('fathers-reload-route')||'null');
+  sessionStorage.removeItem('fathers-reload-route');
+  if(saved?.apostolicFathers&&saved.lang===language&&saved.route&&(!['reader','group'].includes(saved.route.view)||byId.has(saved.route.id))){
+   route=saved.route;stack=Array.isArray(saved.stack)?saved.stack:[];render();history.replaceState(webState(),'');
+  }
+ }catch(_){} 
 }

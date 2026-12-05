@@ -1,6 +1,6 @@
 # Апостольські мужі / Apostolic Fathers
 
-Актуальний реліз «Апостольських мужів» — **2.0.2 Stable (release workflow)**. Розробник: Василь Шлемко.
+Актуальний реліз «Апостольських мужів» — **2.0.2 Stable**. Розробник: Василь Шлемко.
 
 **[Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · [Android APK / Releases](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2) · [Реліз 2.0.2 / Release 2.0.2](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2) · [Відгуки / Feedback](https://github.com/famous37/apostolic-fathers-upckp-android/issues)
 
