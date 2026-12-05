@@ -122,3 +122,5 @@ body.focus-reader main{grid-row:1;padding:10px clamp(20px,5vw,42px) 16px;scroll-
 .language-toggle{width:44px;min-width:44px;padding:6px;min-height:46px;font-variant-numeric:tabular-nums}.historical-date{color:var(--green);font-weight:600}.update-panel h2{font-size:1.12rem;margin:0 0 10px}.update-actions{display:flex;flex-wrap:wrap;gap:8px}.update-actions .chip{min-height:44px}.update-actions [hidden]{display:none!important}@media(max-width:390px){.language-toggle{width:40px;min-width:40px;font-size:16px}}@media(max-width:340px){.language-toggle{width:36px;min-width:36px;font-size:15px}}
 
 .reading ::selection{background:#795126;color:#fff8e9}body[data-theme=dark] .reading ::selection{background:#d9b77d;color:#241c17}
+
+.about-symbol{display:block;width:72px;height:72px;border-radius:16px;margin:10px 0 16px;object-fit:contain}.symbol-panel h2{margin-top:0}.symbol-creed{font:600 21px/1.5 Georgia,serif;color:var(--green);overflow-wrap:anywhere}.symbol-panel h3{font-size:17px;margin:16px 0 8px}

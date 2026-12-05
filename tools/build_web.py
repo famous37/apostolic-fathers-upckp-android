@@ -4,7 +4,8 @@ import hashlib,json,os,shutil,sys,zipfile,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 apk=Path(sys.argv[1])
-assert hashlib.sha256(apk.read_bytes()).hexdigest()=='7ce8f3f7405c63913658ce9ce83be9e0aa0ee7d9fd95095bd3d3f9ad14eb9dd2', 'Unexpected APK digest'
+expected=sys.argv[2]
+assert re.fullmatch(r'[0-9a-f]{64}',expected) and hashlib.sha256(apk.read_bytes()).hexdigest()==expected, 'Unexpected APK digest'
 out=root/'web-dist'
 if out.exists(): shutil.rmtree(out)
 out.mkdir()
