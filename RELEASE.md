@@ -1,6 +1,6 @@
 # Апостольські мужі / Apostolic Fathers — 2.0.2 Stable
 
-**[🌐 Браузерна версія / Web reader](https://famous37.github.io/apostolic-fathers-upckp-android/)**
+**[🌐 Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · **[Android APK](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.apk)** · [Google Play AAB](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.aab) · [Release 2.0.2](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2)
 
 ## Українська
 
@@ -9,7 +9,7 @@
 - Додано двомовне історико-богословське пояснення символу риби ΙΧΘΥΣ у розділі «Про застосунок», із зображенням іконки, грецьким акростихом, біблійними паралелями та першоджерелами.
 - Збережено українську й англійську бібліотеки, пошук, закладки, місце читання, теми, повноекранний режим і копіювання з атрибуцією.
 - Постійний цифровий підпис. APK для GitHub та AAB для Google Play.
-- Вебверсія оновлюється з перевіреного підписаного релізу.
+- Вебверсія синхронізована з 2.0.2, підтримує автоматичне оновлення перевіреного офлайн-кешу без видалення закладок та налаштувань.
 
 ## English
 
@@ -17,7 +17,7 @@ A bilingual library of the Apostolic Fathers: 26 Ukrainian texts and 14 English 
 
 - Added a bilingual explanation of the Ichthys (ΙΧΘΥΣ) icon, including its Greek acrostic, historical witnesses and biblical associations.
 - Retained the complete library, bookmarks, reading position, search, themes, fullscreen reading and citation sharing.
-- Permanent signing key, verified APK and AAB; browser edition built from the signed release.
+- Permanent signing key, verified APK and AAB; the browser edition is synchronized with 2.0.2, with verified offline-cache updates and retention of local bookmarks and preferences.
 
 Free, without advertising or registration / Безкоштовно, без реклами та реєстрації.
 
@@ -31,5 +31,7 @@ Free, without advertising or registration / Безкоштовно, без ре�
 - [Тертуліан / Tertullian, De baptismo 1 (Latin / English)](https://www.tertullian.org/articles/evans_bapt/evans_bapt_text_trans.htm)
 - [Августин / Augustine, De civitate Dei XVIII.23](https://www.newadvent.org/fathers/120118.htm)
 
+
+[Політика Android / Android privacy policy](https://famous37.github.io/kalendar-upckp-android/privacy-apostolic-fathers.html) · [Політика вебверсії / Web privacy policy](https://famous37.github.io/apostolic-fathers-upckp-android/privacy.html)
 
 Developer / Розробник: Vasyl Shlemko / Василь Шлемко.

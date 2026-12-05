@@ -2,11 +2,11 @@
 
 Актуальний реліз «Апостольських мужів» — **2.0.2 Stable**. Розробник: Василь Шлемко.
 
-**[Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · [Android APK / Releases](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2) · [Реліз 2.0.2 / Release 2.0.2](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2) · [Відгуки / Feedback](https://github.com/famous37/apostolic-fathers-upckp-android/issues)
+**[🌐 Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · **[Android APK](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.apk)** · [Google Play AAB](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.aab) · [Release 2.0.2](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2) · [Відгуки / Feedback](https://github.com/famous37/apostolic-fathers-upckp-android/issues)
+
+## Українська
 
 Бібліотека ранньохристиянських писань апостольських мужів українською та англійською мовами. Автономне читання, пошук, закладки, повноекранний режим, налаштування оформлення, копіювання й поширення цитат із зазначенням автора та твору.
-
-**English:** A bilingual library of early Christian writings of the Apostolic Fathers, with offline reading, search, bookmarks, fullscreen mode, reading themes, and quotation sharing with attribution. Signed APK and Google Play AAB are available in the latest release.
 
 Українські тексти: переклад викладачів та аспірантів Київської православної богословської академії під редакцією Святійшого Патріарха Філарета (атрибуція оригінального застосунку). 26 текстів. Право на поширення українського перекладу необхідно документально підтвердити. Англійський корпус: 14 творів, Lightfoot–Harmer, 1891, CCEL, public domain.
 
@@ -14,6 +14,18 @@
 - Копіювання та поширення з автором, назвою твору та главою за наявності.
 - Android 7+, target SDK 36, applicationId ua.famous37.apostolicfathers, постійний підпис.
 - APK GitHub: щоденна перевірка оновлень; AAB Google Play: без зовнішнього оновлювача та мережевих дозволів.
+
+## English
+
+A free bilingual library of the writings of the Apostolic Fathers, including the Didache, Clement of Rome, Ignatius of Antioch, Polycarp of Smyrna, the Epistle of Barnabas and the Shepherd of Hermas.
+
+- 26 Ukrainian texts and 14 English works; Ukrainian and English interface.
+- Full-text search, bookmarks, saved reading position, adjustable typography, reading themes and fullscreen mode.
+- Copy and share passages with author, work and chapter attribution where available.
+- Offline reading on Android and in the browser after the first complete resource download.
+- No advertising or registration.
+
+Ukrainian edition: translation by lecturers and postgraduate students of the Kyiv Orthodox Theological Academy, edited by Patriarch Filaret (attribution of the original edition). English edition: J. B. Lightfoot and J. R. Harmer, 1891, CCEL, public domain.
 
 ## ΙΧΘΥΣ — символ риби / The fish symbol
 
@@ -32,6 +44,8 @@
 Адаптивний читач із повними українським та англійським корпусами підписаного APK 2.0.2, пошуком, локальними закладками, налаштуваннями, повноекранним читанням та офлайн-кешем після першого повного завантаження. Можна встановити як PWA. Без реклами та реєстрації.
 
 Responsive reader with the same 26 Ukrainian texts and 14 English works as the published APK, local bookmarks and preferences, search, fullscreen reading and offline caching. Installable as a PWA.
+
+Оновлення вебверсії активуються автоматично після перевірки контрольних сум ресурсів; закладки та налаштування залишаються у браузері. / Verified web updates activate automatically; local bookmarks and preferences are retained. The deployment checks public website assets against the tested build.
 
 [Політика вебверсії / Web privacy policy](https://famous37.github.io/apostolic-fathers-upckp-android/privacy.html)
 
