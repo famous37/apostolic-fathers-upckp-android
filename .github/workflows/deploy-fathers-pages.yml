@@ -1,8 +1,5 @@
 name: Publish Apostolic Fathers web edition
 on:
-  push:
-    branches: [main]
-    paths: ['web/**', 'tools/build_web.py', 'tools/test_web.cjs', '.github/workflows/deploy-fathers-pages.yml']
   workflow_run:
     workflows: ['Signed Android release candidate']
     types: [completed]

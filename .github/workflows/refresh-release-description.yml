@@ -1,8 +1,5 @@
 name: Refresh Apostolic Fathers 2.0.2 release description
 on:
-  push:
-    branches: [main]
-    paths: ['RELEASE.md', '.github/workflows/refresh-release-description.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +14,8 @@ jobs:
         run: |
           set -euo pipefail
           gh release view v2.0.2 --json assets | jq -e '[.assets[].name] | index("Apostolic-Fathers-2.0.2-signed.apk") != null and index("Apostolic-Fathers-2.0.2-signed.aab") != null' >/dev/null
-          gh release edit v2.0.2 --notes-file RELEASE.md --latest
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" == 'v2.0.2' ]] || exit 0
+          echo 'Historical release preserved; current release notes are maintained by the signed release workflow.'
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" == 'v2.0.2' ]]
           for old in v2.0.1 v2.0.0 v2.0.0-beta.7 apologists-v1.0.1 apologists-v1.0.0 apologists-v1.0.0-beta.3; do
             if gh release view "$old" >/dev/null 2>&1; then

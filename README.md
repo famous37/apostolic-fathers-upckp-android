@@ -1,8 +1,8 @@
 # Апостольські мужі / Apostolic Fathers
 
-Актуальний реліз «Апостольських мужів» — **2.0.2 Stable**. Розробник: Василь Шлемко.
+Актуальний реліз «Апостольських мужів» — **Stable**. Розробник: Василь Шлемко.
 
-**[🌐 Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · **[Android APK](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.apk)** · [Google Play AAB](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.aab) · [Release 2.0.2](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2) · [Відгуки / Feedback](https://github.com/famous37/apostolic-fathers-upckp-android/issues)
+**[🌐 Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · **[Android APK / Google Play AAB](https://github.com/famous37/apostolic-fathers-upckp-android/releases/latest)** · [Відгуки / Feedback](https://github.com/famous37/apostolic-fathers-upckp-android/issues)
 
 ## Українська
 
@@ -41,7 +41,7 @@ Ukrainian edition: translation by lecturers and postgraduate students of the Kyi
 
 [Відкрити бібліотеку / Open library](https://famous37.github.io/apostolic-fathers-upckp-android/)
 
-Адаптивний читач із повними українським та англійським корпусами підписаного APK 2.0.2, пошуком, локальними закладками, налаштуваннями, повноекранним читанням та офлайн-кешем після першого повного завантаження. Можна встановити як PWA. Без реклами та реєстрації.
+Адаптивний читач із повними українським та англійським корпусами актуального підписаного APK, пошуком, локальними закладками, налаштуваннями, повноекранним читанням та офлайн-кешем після першого повного завантаження. Можна встановити як PWA. Без реклами та реєстрації.
 
 Responsive reader with the same 26 Ukrainian texts and 14 English works as the published APK, local bookmarks and preferences, search, fullscreen reading and offline caching. Installable as a PWA.
 

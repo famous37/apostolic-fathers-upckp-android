@@ -1,23 +1,23 @@
-# Апостольські мужі / Apostolic Fathers — 2.0.2 Stable
+# Апостольські мужі / Apostolic Fathers — 2.0.3 Stable
 
-**[🌐 Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · **[Android APK](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.apk)** · [Google Play AAB](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.2/Apostolic-Fathers-2.0.2-signed.aab) · [Release 2.0.2](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.2)
+**[🌐 Читати у браузері / Read online](https://famous37.github.io/apostolic-fathers-upckp-android/)** · **[Android APK](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.3/Apostolic-Fathers-2.0.3-signed.apk)** · [Google Play AAB](https://github.com/famous37/apostolic-fathers-upckp-android/releases/download/v2.0.3/Apostolic-Fathers-2.0.3-signed.aab) · [Release 2.0.3](https://github.com/famous37/apostolic-fathers-upckp-android/releases/tag/v2.0.3)
 
 ## Українська
 
 Бібліотека писань апостольських мужів: 26 українських текстів і 14 англомовних творів.
 
-- Додано двомовне історико-богословське пояснення символу риби ΙΧΘΥΣ у розділі «Про застосунок», із зображенням іконки, грецьким акростихом, біблійними паралелями та першоджерелами.
+- Уніфіковано екран «Про застосунок» та інформаційні блоки налаштувань. Компактне пояснення ΙΧΘΥΣ, окреме посилання на політику конфіденційності.
 - Збережено українську й англійську бібліотеки, пошук, закладки, місце читання, теми, повноекранний режим і копіювання з атрибуцією.
 - Постійний цифровий підпис. APK для GitHub та AAB для Google Play.
-- Вебверсія синхронізована з 2.0.2, підтримує автоматичне оновлення перевіреного офлайн-кешу без видалення закладок та налаштувань.
+- Вебверсія синхронізована з 2.0.3, підтримує автоматичне оновлення перевіреного офлайн-кешу без видалення закладок та налаштувань.
 
 ## English
 
 A bilingual library of the Apostolic Fathers: 26 Ukrainian texts and 14 English works.
 
-- Added a bilingual explanation of the Ichthys (ΙΧΘΥΣ) icon, including its Greek acrostic, historical witnesses and biblical associations.
+- Unified About and settings information, compact bilingual Ichthys explanation, dedicated privacy policy link.
 - Retained the complete library, bookmarks, reading position, search, themes, fullscreen reading and citation sharing.
-- Permanent signing key, verified APK and AAB; the browser edition is synchronized with 2.0.2, with verified offline-cache updates and retention of local bookmarks and preferences.
+- Permanent signing key, verified APK and AAB; the browser edition is synchronized with 2.0.3, with verified offline-cache updates and retention of local bookmarks and preferences.
 
 Free, without advertising or registration / Безкоштовно, без реклами та реєстрації.
 
